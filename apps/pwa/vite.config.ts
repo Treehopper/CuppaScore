@@ -23,8 +23,10 @@ export default defineConfig({
         id: base,
         name: 'CupLog',
         short_name: 'CupLog',
-        description: 'Log and rate every cup of coffee.',
-        start_url: `${base}?source=homescreen`,
+        description: 'Rate the coffees you drink, from a library of Munich roasters.',
+        // the bare base URL: a query or hash here (or left in Safari's address bar when adding the
+        // icon) can make iOS install a plain bookmark that opens with Safari's controls
+        start_url: base,
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
@@ -37,8 +39,8 @@ export default defineConfig({
           { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
         shortcuts: [
-          { name: 'Log a cup', url: `${base}#/log?mode=home`, icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
-          { name: 'Log café coffee', url: `${base}#/log?mode=cafe`, icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Library', url: `${base}#/library`, icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Add a coffee', url: `${base}#/products/new`, icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
         ],
       },
       workbox: {
