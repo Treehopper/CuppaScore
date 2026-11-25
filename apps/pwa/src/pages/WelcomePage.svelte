@@ -95,7 +95,7 @@
   }
 </script>
 
-<div class="welcome stack">
+<div class="welcome">
   <div class="top">
     <p class="small muted" aria-live="polite">{t('welcome.step', { n: index + 1, total: steps.length })}</p>
     <button type="button" class="btn-ghost" onclick={() => finish()} disabled={busy}>{t('common.skip')}</button>
@@ -202,8 +202,13 @@
 </div>
 
 <style>
+  /* exactly the visible screen (below the status bar, above the home indicator): the buttons sit
+     at the bottom and stay there when a long step scrolls */
   .welcome {
-    min-height: calc(100dvh - 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-height: calc(100dvh - env(safe-area-inset-top) - 0.75rem);
   }
   .top {
     display: flex;
@@ -242,7 +247,11 @@
     color: var(--accent);
   }
   .actions {
+    position: sticky;
+    bottom: 0;
     margin-top: auto;
+    padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--bg);
     display: flex;
     gap: 0.5rem;
     justify-content: flex-end;

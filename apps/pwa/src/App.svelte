@@ -41,7 +41,7 @@
 </script>
 
 <UpdateBanner />
-<main>
+<main class:bare={section === 'welcome'}>
   {#if section === 'library'}
     {#if sub}
       {#key sub}<CoffeePage catalogId={sub} />{/key}
@@ -93,5 +93,9 @@
     padding: 0.75rem 1rem calc(var(--nav-h) + env(safe-area-inset-bottom) + 5rem);
     max-width: 40rem;
     margin: 0 auto;
+  }
+  /* no nav on the welcome flow: it fills the screen and keeps its own buttons in view */
+  main.bare {
+    padding-bottom: 0;
   }
 </style>
