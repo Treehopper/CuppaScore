@@ -28,9 +28,9 @@
 
   const info = query(() => api().getCatalogInfo(), ['catalog']);
   const roasters = query(() => api().listCatalogRoasters(), ['catalog']);
-  const recs = query(() => api().getRecommendations(q), ['ratings', 'products', 'bags', 'settings', 'catalog']);
+  const recs = query(() => api().getRecommendations(q), ['products', 'bags', 'settings', 'catalog']);
   // the wishlist tab shows saved coffees even when they'd be filtered or ranked out
-  const wishlist = query(() => api().getRecommendations({ includeDecaf: true, limit: 500 }), ['settings', 'catalog', 'ratings', 'products']);
+  const wishlist = query(() => api().getRecommendations({ includeDecaf: true, limit: 500 }), ['settings', 'catalog', 'products']);
   const saved = query(() => api().listWishlist(), ['settings', 'catalog']);
   const settings = query(() => api().getSettings(), ['settings']);
   // every saved coffee, also sold-out or bought ones the recommender leaves out (then without a match)

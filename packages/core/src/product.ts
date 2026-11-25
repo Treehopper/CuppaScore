@@ -1,6 +1,19 @@
 import { z } from 'zod';
-import { Process, RoastFor } from './enums';
-import { Id, RecordMeta } from './record';
+import { FlavourTag, Process, RoastFor } from './enums';
+import { Stars } from './rating';
+import { Id, IsoDateTime, RecordMeta } from './record';
+
+/** Your one rating of a coffee: stars, optional flavour tags and a note. */
+export const CoffeeRating = z.object({
+  stars: Stars,
+  flavourTags: z.array(FlavourTag).max(20).default([]),
+  note: z.string().max(2000).default(''),
+  ratedAt: IsoDateTime,
+});
+export type CoffeeRating = z.infer<typeof CoffeeRating>;
+/** What the user sends; the backend stamps `ratedAt`. */
+export const CoffeeRatingInput = CoffeeRating.omit({ ratedAt: true });
+export type CoffeeRatingInput = z.input<typeof CoffeeRatingInput>;
 
 export const Origin = z.object({
   country: z.string().max(80).nullable().default(null),
@@ -24,8 +37,9 @@ export const ProductFields = z.object({
   isBlend: z.boolean().default(false),
   labelNotes: z.array(z.string().max(60)).max(30).default([]),
   decaf: z.boolean().default(false),
-  /** one of your favourite coffees: counts as liked for recommendations until it has ratings of its own */
+  /** one of your favourite coffees: counts as liked for recommendations until you rate it */
   favourite: z.boolean().default(false),
+  rating: CoffeeRating.nullable().default(null),
   barcode: z.string().max(32).nullable().default(null),
   /** MediaStore reference (README §8.3). */
   photoMediaId: Id.nullable().default(null),

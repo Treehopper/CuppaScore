@@ -27,6 +27,7 @@ export const product = (id: string, ownerId = LOCAL_OWNER): Product => ({
   labelNotes: ['blueberry'],
   decaf: false,
   favourite: false,
+  rating: { stars: 4, flavourTags: ['berry'], note: '', ratedAt: '2026-10-16T08:00:00+02:00' },
   barcode: null,
   photoMediaId: null,
 });

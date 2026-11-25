@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "CupLog",
-    "tagline": "Log your next cup."
+    "tagline": "Rate the coffees you drink."
   },
   "common": {
     "save": "Save",
@@ -30,7 +30,8 @@
     "bags": "Bags",
     "stats": "Stats",
     "discover": "Discover",
-    "settings": "Settings"
+    "settings": "Settings",
+    "library": "Library"
   },
   "pwa": {
     "newVersion": "New version available"
@@ -67,56 +68,6 @@
     "coldBrew": "Cold brew",
     "beanToCup": "Bean-to-cup machine"
   },
-  "drink": {
-    "espresso": "Espresso",
-    "doppio": "Doppio",
-    "ristretto": "Ristretto",
-    "americano": "Americano",
-    "cappuccino": "Cappuccino",
-    "flatWhite": "Flat white",
-    "latte": "Latte",
-    "cortado": "Cortado",
-    "macchiato": "Macchiato",
-    "batch": "Batch brew",
-    "pourOver": "Pour-over",
-    "coldBrew": "Cold brew",
-    "other": "Other"
-  },
-  "milk": {
-    "none": "No milk",
-    "dairy": "Dairy",
-    "oat": "Oat",
-    "soy": "Soy",
-    "almond": "Almond",
-    "otherPlant": "Other plant milk",
-    "plant": "Plant milk",
-    "unknown": "Unknown"
-  },
-  "size": {
-    "small": "Small",
-    "regular": "Regular",
-    "large": "Large"
-  },
-  "meal": {
-    "none": "None",
-    "sweet": "Sweet",
-    "savory": "Savory",
-    "mixed": "Mixed",
-    "unspecified": "Not specified"
-  },
-  "level": {
-    "swipe": "Swipe",
-    "stars": "Stars",
-    "advanced": "Detail"
-  },
-  "source": {
-    "home": "Home",
-    "cafe": "Café"
-  },
-  "swipe": {
-    "more": "More of this",
-    "less": "Less of this"
-  },
   "flavour": {
     "chocolate": "Chocolate",
     "nutty": "Nutty",
@@ -130,19 +81,6 @@
     "earthy": "Earthy",
     "herbal": "Herbal",
     "winey": "Winey"
-  },
-  "attr": {
-    "acidity": "Acidity",
-    "sweetness": "Sweetness",
-    "bitterness": "Bitterness",
-    "body": "Body",
-    "aftertaste": "Aftertaste",
-    "strength": "Strength"
-  },
-  "wish": {
-    "more": "More",
-    "justRight": "Just right",
-    "less": "Less"
   },
   "process": {
     "washed": "Washed",
@@ -166,13 +104,6 @@
     "ground": "Ground",
     "capsules": "Capsules",
     "pods": "Pods"
-  },
-  "timeOfDay": {
-    "early": "Early",
-    "morning": "Morning",
-    "midday": "Midday",
-    "afternoon": "Afternoon",
-    "evening": "Evening"
   },
   "bagStatus": {
     "unopened": "Unopened",
@@ -202,33 +133,18 @@
     "appearance": "Appearance",
     "brewing": "Brewing",
     "ownedMethods": "Brew methods I own",
-    "ownedMethodsHint": "Only these appear in the Method list.",
-    "defaultLevel": "Default rating level",
-    "advanced": "Advanced",
-    "halfLife": "Taste drift half-life",
-    "halfLifeValue": "{days} days",
-    "outlierMethod": "Outlier handling",
-    "outlier": {
-      "mad": "Automatic (robust z-score)",
-      "trimmed": "Trimmed mean only",
-      "off": "Off"
-    },
-    "weights": "Rating level weights",
+    "ownedMethodsHint": "Used to suggest coffees roasted for espresso or filter.",
     "about": "About",
     "version": "Version {version}",
-    "built": "Built {date}",
-    "saved": "Saved"
+    "built": "Built {date}"
   },
   "page": {
-    "notFound": "Page not found",
-    "comingSoon": "Coming soon"
+    "notFound": "Page not found"
   },
   "bags": {
     "title": "Bags",
     "add": "Add bag",
     "empty": "No bags yet. Add the coffee you're drinking right now.",
-    "products": "All products",
-    "cupsLeft": "~{count, plural, one {# cup} other {# cups}} left",
     "daysSinceRoast": "{days, plural, one {# day} other {# days}} after roast",
     "expiresIn": "Expires in {days, plural, one {# day} other {# days}}",
     "openToday": "Open today",
@@ -255,18 +171,13 @@
     "notes": "Notes"
   },
   "products": {
-    "title": "Products",
-    "add": "Add product",
-    "editTitle": "Edit product",
-    "empty": "No products yet.",
-    "bagsCount": "{count, plural, one {# bag} other {# bags}}",
-    "addFavourite": "Add favourite",
-    "favouritesHint": "Already have favourite coffees? Add them without buying a bag first – recommendations start from them."
+    "add": "Add coffee",
+    "editTitle": "Edit coffee",
+    "addHint": "For a coffee that isn't in the library. Roaster and name are enough."
   },
   "product": {
     "roaster": "Roaster",
     "name": "Name",
-    "origin": "Origin",
     "country": "Country",
     "region": "Region",
     "farm": "Farm",
@@ -281,123 +192,14 @@
     "labelNotes": "Tasting notes on the label",
     "unknown": "Unknown product",
     "favourite": "Favourite",
-    "favouriteHint": "Counts as a coffee you like for recommendations, even before you've rated a cup.",
+    "favouriteHint": "Counts as a coffee you like for recommendations, even before you've rated it.",
     "favouriteOn": "Added to your favourites",
     "favouriteOff": "Removed from your favourites"
-  },
-  "stats": {
-    "score": "More-of-this score",
-    "less": "less",
-    "more": "more",
-    "noScore": "Not rated yet",
-    "levelCounts": "{n, plural, one {# cup} other {# cups}}: {swipe} swipes · {stars} stars · {advanced} detailed",
-    "starAvg": "Star average",
-    "median": "Median",
-    "trimmed": "Trimmed mean",
-    "spread": "Spread",
-    "byMethod": "By method",
-    "byBag": "Bag by bag",
-    "trend": "Trend",
-    "profile": "Flavour profile",
-    "excluded": "Excluded cups",
-    "excludedManual": "marked not representative",
-    "excludedAuto": "auto: robust z = {z}",
-    "includeOutliers": "Include automatic outliers",
-    "trimmedNote": "Too few cups for outlier detection; showing the trimmed mean.",
-    "wishMore": "You often want more {attr}.",
-    "wishLess": "You often want less {attr}.",
-    "bestMethod": "Best method: {method}",
-    "bestMeal": "Best food pairing: {meal}"
-  },
-  "ratings": {
-    "timeline": "Cups",
-    "empty": "No cups logged yet.",
-    "title": "History"
-  },
-  "log": {
-    "title": "Log a cup",
-    "mode": "Where was it made?",
-    "presets": "Your usual",
-    "bag": "Bag",
-    "method": "Method",
-    "addBag": "Add bag…",
-    "rate": "Rate",
-    "stars": "Stars",
-    "starsValue": "{value} of 5 stars",
-    "meal": "Meal",
-    "saved": "Cup saved",
-    "undone": "Removed",
-    "noBags": "Add your first bag to start logging.",
-    "pickStars": "Tap the stars to rate.",
-    "pin": "Pin preset",
-    "unpin": "Unpin preset",
-    "profile": "Flavour profile",
-    "wishFor": "Wish for {attr}",
-    "flavours": "Flavours",
-    "wouldBuyAgain": "Would buy again?",
-    "brewDetails": "Brew details",
-    "swipeHint": "Drag the card or use the buttons",
-    "afterRoast": "{days, plural, one {# day} other {# days}} after roast",
-    "venue": "Café",
-    "addVenue": "New café…",
-    "venueName": "Name of the café",
-    "drink": "Drink",
-    "size": "Size",
-    "bean": "Bean",
-    "beanUnknown": "Unknown",
-    "beanHouse": "House blend",
-    "cafeDetails": "Milk, size, bean & price",
-    "sameAsLastTime": "Same as last time here",
-    "history": "History"
-  },
-  "brewField": {
-    "doseG": "Dose (g)",
-    "waterG": "Water (g)",
-    "yieldG": "Yield (g)",
-    "grind": "Grind setting",
-    "tempC": "Temperature (°C)",
-    "timeS": "Brew time (s)",
-    "milk": "Milk",
-    "orientation": "Orientation",
-    "standard": "Standard",
-    "inverted": "Inverted",
-    "filter": "Filter",
-    "paper": "Paper",
-    "metal": "Metal",
-    "steepS": "Steep time (s)",
-    "bypassG": "Bypass water (g)",
-    "basket": "Basket",
-    "flowControl": "Flow control",
-    "pressure": "Pressure",
-    "low": "Low",
-    "medium": "Medium",
-    "high": "High",
-    "preinfusionS": "Preinfusion (s)",
-    "preheat": "Preheated"
-  },
-  "venues": {
-    "title": "Cafés",
-    "empty": "Cafés you rate a cup at show up here.",
-    "visits": "{count, plural, one {# visit} other {# visits}}",
-    "all": "All cafés"
-  },
-  "rating": {
-    "editTitle": "Edit cup",
-    "deleted": "Cup deleted",
-    "mealNote": "Meal note",
-    "mealNoteHint": "e.g. Croissant",
-    "when": "When",
-    "timeOfDay": "Time of day",
-    "timeOfDayAuto": "Auto ({bucket})",
-    "notRepresentative": "Not representative",
-    "notRepresentativeHint": "Kept, but left out of scores (machine problem, ill, rushed brew …).",
-    "reason": "Reason",
-    "reasonHint": "e.g. grinder clogged"
   },
   "data": {
     "title": "Backup",
     "exportJson": "Export all (JSON)",
-    "exportCsv": "Ratings as CSV",
+    "exportCsv": "Coffee ratings as CSV",
     "importMode": "Import mode",
     "merge": "Merge",
     "replace": "Replace",
@@ -422,31 +224,16 @@
   "welcome": {
     "step": "Step {n} of {total}",
     "hello": "Welcome to CupLog",
-    "helloText": "Rate your coffee in one or two taps and find out what you really like. Pick your language and look first.",
+    "helloText": "Rate the coffees you drink, right from the coffee library, and find out what you really like. Pick your language and look first.",
     "install": "Put CupLog on your home screen",
-    "installWhy": "The installed app opens in one tap, keeps your data more reliably and shows reminders when you open it.",
+    "installWhy": "The installed app opens in one tap, full screen, and keeps your data more reliably.",
     "ios1": "Tap Share in Safari's toolbar",
     "ios2": "Choose “Add to Home Screen”",
     "ios3": "Open CupLog from the new icon",
     "installButton": "Install CupLog",
     "installMenu": "Use your browser's menu: “Install app” or “Add to Home screen”.",
     "notNow": "Not now",
-    "gear": "Your gear & rating style",
-    "level": {
-      "swipe": "Swipe: fastest — one gesture per cup.",
-      "stars": "Stars: 0.5–5 stars, a good everyday balance.",
-      "advanced": "Detail: stars plus strength, profile and flavours."
-    },
-    "reminders": "Reminders?",
-    "remindersText": "Should CupLog nudge you to rate your coffee when you open the app?",
-    "remWeekdays": "On weekdays, if you haven't logged anything yet",
-    "remWeekends": "On weekends, if nothing is logged",
-    "remFewer": "If you've logged fewer than {count} cups",
-    "remBag": "When an open bag expires within {days, plural, one {# day} other {# days}}",
-    "time": "From",
-    "remindersNote": "Reminders appear inside CupLog when you open it. Your phone won't notify you while the app is closed.",
-    "enableReminders": "Enable reminders",
-    "calendar": "Also add a daily reminder to my calendar",
+    "gear": "Your brewing gear",
     "region": "Where do you buy coffee?",
     "regionText": "With a region, you can pick beans from local roasters instead of typing them in.",
     "regionMunich": "About 200 coffees from Munich-area roasters, also offline.",
@@ -454,65 +241,31 @@
     "favourites": "Coffees you already love?",
     "favouritesText": "Add your favourite coffees now, so recommendations start from your taste – no need to buy and rate a bag first.",
     "favouritesList": "Your favourites",
-    "favouritesManual": "Not in the catalog? Add it later under Bags → Products → Add favourite.",
-    "favouriteRemove": "Remove {name}"
-  },
-  "reminder": {
-    "label": "Reminder",
-    "nothingLoggedBy": "No coffee logged yet today ☕ — your {time} reminder",
-    "fewerThanBy": "{cups, plural, =0 {No cups} one {Only # cup} other {Only # cups}} so far today — your {time} reminder",
-    "afterLastLog": "How was the cup you just had?",
-    "fixedDaily": "Time to rate a coffee ☕ — your {time} reminder",
-    "bagExpiring": "{days, plural, =0 {expires today} one {expires tomorrow} other {expires in # days}}",
-    "logNow": "Log now",
-    "notToday": "Not today"
-  },
-  "reminderRule": {
-    "title": "Reminders",
-    "enabled": "Remind me when I open CupLog",
-    "next": "Next reminder: {when}",
-    "nothingLoggedBy": "If nothing is logged yet",
-    "fewerThanBy": "If fewer than {count} cups are logged",
-    "afterLastLog": "{hours} h after a cup, {from}–{to} (while the app is open)",
-    "fixedDaily": "At a fixed time, no condition",
-    "bagExpiring": "When an open bag expires within {days, plural, one {# day} other {# days}}",
-    "days": "Days",
-    "calendar": "Add to my calendar (.ics)",
-    "icsTitle": "Rate your coffee in CupLog ☕",
-    "icsText": "Open CupLog and log the cup you had.",
-    "everyDay": "every day"
+    "favouritesManual": "Not in the catalog? Add it later in the Library with +.",
+    "favouriteRemove": "Remove {name}",
+    "iosWebApp": "Keep “Open as Web App” switched on, then tap Add",
+    "gearHint": "Espresso or filter gear steers the recommendations towards coffees roasted for it.",
+    "start": "Start rating"
   },
   "chart": {
-    "table": "Show as table",
-    "effect": "Effect",
-    "cups": "Cups"
+    "table": "Show as table"
   },
   "insights": {
-    "empty": "Log a few cups and your insights appear here.",
-    "cups": "Cups logged",
-    "levels": "{swipe} swipes · {stars} stars · {advanced} detailed",
-    "homeCost": "At home",
-    "cafeCost": "At cafés",
-    "perCup": "per cup",
-    "context": "What moves your score",
-    "contextHint": "Adjusted for bean and freshness: + means you like your coffee more in that situation.",
-    "byMeal": "With food",
-    "byTime": "Time of day",
-    "byMethod": "Brew method",
-    "byDrink": "Café drinks",
-    "needMore": "Log at least {n} cups to see what moves your score.",
-    "freshness": "Freshness",
-    "peak": "Your coffee tastes best around {days, plural, one {# day} other {# days}} after roasting.",
-    "dayTick": "{days} d",
-    "daysAfterRoast": "{days, plural, one {# day} other {# days}} after roast",
-    "daysCol": "Days after roast",
-    "beans": "Your beans",
-    "beanHint": "Bean scores leave out food, time of day, method and freshness.",
-    "costPerCup": "{cost} per cup",
+    "empty": "Rate a few coffees and your stats appear here.",
     "distribution": "How you rate",
-    "profile": "Your taste",
-    "likedTags": "Flavours in cups you liked",
-    "venues": "Best cafés by drink"
+    "likedTags": "Flavours in coffees you rated 4 ★ or more",
+    "toLibrary": "Open the library",
+    "rated": "Coffees rated",
+    "mean": "Average ★",
+    "favourites": "Favourites",
+    "top": "Your best coffees",
+    "starsCol": "Stars",
+    "coffeesCol": "Coffees",
+    "byRoaster": "By roaster",
+    "byOrigin": "By origin",
+    "byProcess": "By process",
+    "byRoast": "By roast",
+    "groupValue": "{label}: {value} stars on average, {count, plural, one {# coffee} other {# coffees}}"
   },
   "region": {
     "munich": "Munich",
@@ -630,5 +383,47 @@
     },
     "restore": "Show hidden coffees again",
     "restored": "Hidden coffees are back"
+  },
+  "library": {
+    "search": "Search coffees",
+    "searchHint": "Roaster, coffee, origin, flavour …",
+    "filter": "Show",
+    "all": "All",
+    "rated": "Rated",
+    "unrated": "To rate",
+    "favourites": "♥",
+    "roaster": "Roaster",
+    "allRoasters": "All roasters",
+    "count": "{count, plural, =0 {No coffees} one {# coffee} other {# coffees}}",
+    "noMatch": "No coffee in the library matches.",
+    "noneRated": "You haven't rated a coffee yet. Pick one under “All” and tap the stars.",
+    "noCatalog": "No coffee library is loaded yet. Load the Munich catalog in Settings, or add your own coffees.",
+    "rate": "Rate",
+    "own": "Added by you",
+    "ownHint": "You added this coffee yourself; it isn't in the library.",
+    "showMore": "Show more ({shown} of {total})",
+    "addMissing": "Coffee not in the library?",
+    "addNamed": "Add “{name}”",
+    "addMissingHint": "Add it yourself and rate it."
+  },
+  "rate": {
+    "yourRating": "Your rating",
+    "ratedOn": "Rated {date}",
+    "tapHint": "Tap a star; tap its left half for a half star.",
+    "pickStars": "Not rated yet",
+    "starsValue": "{value} of 5 stars",
+    "addDetails": "Add flavours and a note",
+    "flavours": "Flavours you taste",
+    "note": "Note",
+    "notePlaceholder": "How do you brew it, what do you like about it?",
+    "save": "Save rating",
+    "update": "Update rating",
+    "clear": "Remove rating",
+    "saved": "Rating saved",
+    "updated": "Rating updated",
+    "cleared": "Rating removed"
+  },
+  "coffee": {
+    "noBags": "No bags of this coffee yet. Add one when you buy it to track roast date and freshness."
   }
 }

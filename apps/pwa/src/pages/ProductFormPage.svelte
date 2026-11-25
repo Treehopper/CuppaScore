@@ -1,20 +1,23 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import type { AddProductCmd, CatalogProductDto, ProductDto } from '@cuplog/api';
+  import type { AddProductCmd, ProductDto } from '@cuplog/api';
   import { normaliseGtin } from '@cuplog/api';
   import BarcodeScanner from '../components/BarcodeScanner.svelte';
-  import CatalogPicker from '../components/CatalogPicker.svelte';
   import PageHeader from '../components/PageHeader.svelte';
+  import StarInput from '../components/StarInput.svelte';
   import { t } from '../i18n/i18n.svelte';
   import { api } from '../lib/api';
-  import { catalogTitle, productFromCatalog } from '../lib/catalog';
   import { PROCESSES, ROAST_FOR, ROAST_LEVELS } from '../lib/domain';
   import { showError } from '../lib/errors';
+  import { storagePersistence } from '../lib/storage.svelte';
   import { splitList } from '../lib/labels';
   import { router } from '../lib/router.svelte';
   import { toasts } from '../lib/toast.svelte';
 
-  /** `initial` → edit; otherwise create. `?then=bag` returns to "Add bag" with the new product, `?favourite=1` starts as a favourite. */
+  /**
+   * `initial` → edit; otherwise a coffee that isn't in the library. `?name=` prefills the name (the
+   * library search), `?then=bag` returns to "Add bag" with the new coffee, `?favourite=1` starts as a favourite.
+   */
   let { initial }: { initial?: ProductDto } = $props();
 
   type Process = (typeof PROCESSES)[number];
@@ -23,7 +26,7 @@
   function fromProduct(p: AddProductCmd | undefined) {
     return {
       roaster: p?.roaster ?? '',
-      name: p?.name ?? '',
+      name: p?.name ?? (p ? '' : (router.current.query.name ?? '')),
       country: p?.origin?.country ?? '',
       region: p?.origin?.region ?? '',
       farm: p?.origin?.farm ?? '',
@@ -44,13 +47,8 @@
   // the form edits a copy; `initial` is only the starting point
   const id = $derived(initial?.id);
   let form = $state(untrack(() => fromProduct(initial)));
-  /** catalog entry the form was prefilled from (F4) */
-  let picked = $state<CatalogProductDto | null>(null);
-
-  function pick(c: CatalogProductDto): void {
-    picked = c;
-    form = { ...fromProduct(productFromCatalog(c)), barcode: form.barcode, favourite: form.favourite };
-  }
+  /** a new coffee can be rated right away */
+  let stars = $state<number | null>(null);
   let saving = $state(false);
 
   async function submit(e: SubmitEvent): Promise<void> {
@@ -63,7 +61,6 @@
     saving = true;
     const alt = form.altitude.trim() === '' ? null : Math.round(Number(form.altitude));
     const cmd = {
-      ...(picked ? { catalogId: picked.id } : {}),
       roaster: form.roaster.trim(),
       name: form.name.trim(),
       origin: {
@@ -87,7 +84,8 @@
         await api().updateProduct(id, cmd);
         router.go(`/products/${id}`, { replace: true });
       } else {
-        const p = await api().addProduct(cmd);
+        const p = stars === null ? await api().addProduct(cmd) : await api().rateCoffee({ product: cmd }, { stars });
+        if (stars !== null) void storagePersistence.ensure();
         if (router.current.query.then === 'bag') router.go(`/bags/new?product=${p.id}`, { replace: true });
         else router.go(`/products/${p.id}`, { replace: true });
       }
@@ -103,24 +101,13 @@
   }
 </script>
 
-<PageHeader title={id ? t('products.editTitle') : t('products.add')} back={id ? `/products/${id}` : router.current.query.then === 'bag' ? '/bags' : '/products'} />
+<PageHeader title={id ? t('products.editTitle') : t('products.add')} back={id ? `/products/${id}` : router.current.query.then === 'bag' ? '/bags' : '/library'} />
 
 <form class="stack" onsubmit={submit}>
-  {#if picked}
-    <p class="card picked" data-testid="catalog-picked">
-      <span>{t('catalog.picked', { title: catalogTitle(picked) })}</span>
-      <button type="button" class="btn-ghost small" onclick={() => ((picked = null), (form = fromProduct(undefined)))}>{t('catalog.unpick')}</button>
-    </p>
-  {:else if !id}
-    <CatalogPicker onpick={pick} />
-  {/if}
+  {#if !id}<p class="small muted">{t('products.addHint')}</p>{/if}
   <div class="card">
-    <label class="check"><input type="checkbox" bind:checked={form.favourite} data-testid="product-favourite" />{t('product.favourite')}</label>
-    <p class="small muted">{t('product.favouriteHint')}</p>
-  </div>
-  <div class="card">
-    <label class="field"><span>{t('product.roaster')}</span><input required bind:value={form.roaster} autocomplete="off" /></label>
-    <label class="field"><span>{t('product.name')}</span><input required bind:value={form.name} autocomplete="off" /></label>
+    <label class="field"><span>{t('product.roaster')}</span><input required bind:value={form.roaster} autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label>
+    <label class="field"><span>{t('product.name')}</span><input required bind:value={form.name} autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label>
     <div class="row">
       <label class="field"><span>{t('product.country')}</span><input bind:value={form.country} /></label>
       <label class="field"><span>{t('product.region')}</span><input bind:value={form.region} /></label>
@@ -195,6 +182,17 @@
       <label class="check"><input type="checkbox" bind:checked={form.isBlend} />{t('product.isBlend')}</label>
       <label class="check"><input type="checkbox" bind:checked={form.decaf} />{t('product.decaf')}</label>
     </div>
+  </div>
+
+  <div class="card">
+    {#if !id}
+      <div class="field">
+        <span>{t('rate.yourRating')}</span>
+        <StarInput bind:value={stars} label={t('rate.yourRating')} />
+      </div>
+    {/if}
+    <label class="check"><input type="checkbox" bind:checked={form.favourite} data-testid="product-favourite" />{t('product.favourite')}</label>
+    <p class="small muted">{t('product.favouriteHint')}</p>
   </div>
 
   <button class="btn-primary btn-block" type="submit" disabled={saving}>{t('common.save')}</button>

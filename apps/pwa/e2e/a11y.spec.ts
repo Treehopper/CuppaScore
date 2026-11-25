@@ -1,35 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { addBag } from './helpers';
+import { addBag, loadCatalog } from './helpers';
 
 const THEMES = ['crema', 'espresso', 'solarized-light', 'solarized-dark'] as const;
-const ROUTES = [
-  '#/log',
-  '#/log?mode=cafe',
-  '#/ratings',
-  '#/bags',
-  '#/bags/new',
-  '#/products',
-  '#/products/new',
-  '#/venues',
-  '#/settings',
-  '#/welcome',
-  '#/stats',
-  '#/discover',
-];
+const ROUTES = ['#/library', '#/bags', '#/bags/new', '#/products/new', '#/settings', '#/welcome', '#/stats', '#/discover'];
 
 async function seed(page: Page): Promise<void> {
+  await loadCatalog(page);
   await addBag(page, { roastDate: '2026-10-01' });
-  await page.goto('./#/log?mode=home');
-  await page.getByRole('radio', { name: 'Detail' }).click();
+  await page.locator('a[href^="#/products/"]').first().click();
   await page.locator('[data-star="4"]').click();
-  await page.getByRole('button', { name: 'Save' }).click();
-  await page.goto('./#/log?mode=cafe');
-  await page.getByLabel('Name of the café').fill('Vits');
-  await page.getByRole('radio', { name: 'Stars' }).click();
-  await page.locator('[data-star="3"]').click();
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByText('Cup saved')).toBeVisible();
+  await page.getByTestId('rating-save').click();
+  await expect(page.getByText('Rating saved')).toBeVisible();
 }
 
 // the service worker's precache download only slows these scans down
@@ -66,14 +48,13 @@ for (const theme of THEMES) {
     await page.goto('./#/bags');
     await page.getByTestId('bag-card').first().click();
     await scan(page, `bag detail (${theme})`);
-    await page.goto('./#/ratings');
-    await page.getByTestId('rating-row').first().click();
-    await scan(page, `rating edit (${theme})`);
-    await page.goto('./#/log?mode=home');
-    await page.getByRole('radio', { name: 'Detail' }).click();
-    await page.getByText('Brew details').click();
-    await scan(page, `quick log detail (${theme})`);
-    await page.getByRole('radio', { name: 'Swipe' }).click();
-    await scan(page, `quick log swipe (${theme})`);
+    await page.goto('./#/library');
+    await page.getByTestId('library-item').first().click();
+    await page.getByRole('button', { name: 'Add flavours and a note' }).click();
+    await scan(page, `catalog coffee with rating form (${theme})`);
+    await page.goto('./#/library');
+    await page.getByRole('radio', { name: 'Rated' }).click();
+    await page.getByTestId('library-item').first().click();
+    await scan(page, `rated own coffee (${theme})`);
   });
 }

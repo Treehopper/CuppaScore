@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test('add a product and a bag, then open, finish and edit it', async ({ page }) => {
+test('add a coffee and a bag, then open, finish and edit it', async ({ page }) => {
   await page.goto('./#/bags');
   await expect(page.getByText('No bags yet')).toBeVisible();
   await page.getByRole('link', { name: 'Add bag' }).click();
 
   // no products yet → create one inline and come back
   await page.getByTestId('bag-product').selectOption({ label: 'New product…' });
-  await expect(page.getByRole('heading', { name: 'Add product' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Add coffee' })).toBeVisible();
   await page.getByLabel('Roaster').fill('Vits der Kaffee');
   await page.getByLabel('Name').fill('Ethiopia Guji Natural');
   await page.getByLabel('Country').fill('Ethiopia');

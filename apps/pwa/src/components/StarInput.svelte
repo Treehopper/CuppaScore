@@ -48,7 +48,7 @@
   aria-valuemin={0.5}
   aria-valuemax={5}
   aria-valuenow={value ?? undefined}
-  aria-valuetext={value === null ? t('log.pickStars') : t('log.starsValue', { value: fmtNumber(value) })}
+  aria-valuetext={value === null ? t('rate.pickStars') : t('rate.starsValue', { value: fmtNumber(value) })}
   onkeydown={onKey}
   onclick={pick}
   data-testid="star-input"

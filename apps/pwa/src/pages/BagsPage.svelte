@@ -6,7 +6,7 @@
   import { api } from '../lib/api';
   import { query } from '../lib/query.svelte';
 
-  const bags = query(() => api().listBags(), ['bags', 'ratings', 'products']);
+  const bags = query(() => api().listBags(), ['bags', 'products']);
   const groups = $derived(
     (['open', 'unopened', 'finished'] as const)
       .map((status) => ({ status, items: (bags.data ?? []).filter((b) => b.status === status) }))
@@ -35,7 +35,6 @@
   </section>
 {/each}
 
-<p><a href="#/products">{t('bags.products')}</a></p>
 
 <style>
   .group {

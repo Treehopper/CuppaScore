@@ -1,5 +1,5 @@
 import type { BagView, ProductDto } from '@cuplog/api';
-import { hasKey, t } from '../i18n/i18n.svelte';
+import { t } from '../i18n/i18n.svelte';
 
 /** "Vits der Kaffee – Ethiopia Guji Natural" */
 export function productTitle(p: Pick<ProductDto, 'roaster' | 'name'> | null | undefined): string {
@@ -18,6 +18,3 @@ export const splitList = (s: string): string[] =>
     .split(',')
     .map((x) => x.trim())
     .filter(Boolean);
-
-/** Group key from stats `byMethod`: a brew method (home) or a drink (café). */
-export const methodLabel = (k: string): string => (hasKey(`brew.${k}`) ? t(`brew.${k}`) : t(`drink.${k}`));

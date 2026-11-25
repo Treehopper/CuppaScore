@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "CupLog",
-    "tagline": "Logge deine nächste Tasse."
+    "tagline": "Bewerte die Kaffees, die du trinkst."
   },
   "common": {
     "save": "Speichern",
@@ -30,7 +30,8 @@
     "bags": "Tüten",
     "stats": "Statistik",
     "discover": "Entdecken",
-    "settings": "Einstel­lungen"
+    "settings": "Einstel­lungen",
+    "library": "Bibliothek"
   },
   "pwa": {
     "newVersion": "Neue Version verfügbar"
@@ -67,56 +68,6 @@
     "coldBrew": "Cold Brew",
     "beanToCup": "Kaffeevollautomat"
   },
-  "drink": {
-    "espresso": "Espresso",
-    "doppio": "Doppio",
-    "ristretto": "Ristretto",
-    "americano": "Americano",
-    "cappuccino": "Cappuccino",
-    "flatWhite": "Flat White",
-    "latte": "Latte",
-    "cortado": "Cortado",
-    "macchiato": "Macchiato",
-    "batch": "Filterkaffee",
-    "pourOver": "Handfilter",
-    "coldBrew": "Cold Brew",
-    "other": "Anderes"
-  },
-  "milk": {
-    "none": "Ohne Milch",
-    "dairy": "Kuhmilch",
-    "oat": "Hafer",
-    "soy": "Soja",
-    "almond": "Mandel",
-    "otherPlant": "Andere Pflanzenmilch",
-    "plant": "Pflanzenmilch",
-    "unknown": "Unbekannt"
-  },
-  "size": {
-    "small": "Klein",
-    "regular": "Normal",
-    "large": "Groß"
-  },
-  "meal": {
-    "none": "Nichts",
-    "sweet": "Süß",
-    "savory": "Herzhaft",
-    "mixed": "Gemischt",
-    "unspecified": "Keine Angabe"
-  },
-  "level": {
-    "swipe": "Wischen",
-    "stars": "Sterne",
-    "advanced": "Detail"
-  },
-  "source": {
-    "home": "Zuhause",
-    "cafe": "Café"
-  },
-  "swipe": {
-    "more": "Mehr davon",
-    "less": "Weniger davon"
-  },
   "flavour": {
     "chocolate": "Schokolade",
     "nutty": "Nussig",
@@ -130,19 +81,6 @@
     "earthy": "Erdig",
     "herbal": "Kräuter",
     "winey": "Weinig"
-  },
-  "attr": {
-    "acidity": "Säure",
-    "sweetness": "Süße",
-    "bitterness": "Bitterkeit",
-    "body": "Körper",
-    "aftertaste": "Abgang",
-    "strength": "Stärke"
-  },
-  "wish": {
-    "more": "Mehr",
-    "justRight": "Genau richtig",
-    "less": "Weniger"
   },
   "process": {
     "washed": "Gewaschen",
@@ -166,13 +104,6 @@
     "ground": "Gemahlen",
     "capsules": "Kapseln",
     "pods": "Pads"
-  },
-  "timeOfDay": {
-    "early": "Früh",
-    "morning": "Vormittag",
-    "midday": "Mittag",
-    "afternoon": "Nachmittag",
-    "evening": "Abend"
   },
   "bagStatus": {
     "unopened": "Ungeöffnet",
@@ -202,33 +133,18 @@
     "appearance": "Darstellung",
     "brewing": "Zubereitung",
     "ownedMethods": "Meine Zubereitungsarten",
-    "ownedMethodsHint": "Nur diese erscheinen in der Methodenliste.",
-    "defaultLevel": "Standard-Bewertungsart",
-    "advanced": "Erweitert",
-    "halfLife": "Halbwertszeit für Geschmackswandel",
-    "halfLifeValue": "{days} Tage",
-    "outlierMethod": "Umgang mit Ausreißern",
-    "outlier": {
-      "mad": "Automatisch (robuster z-Wert)",
-      "trimmed": "Nur getrimmter Mittelwert",
-      "off": "Aus"
-    },
-    "weights": "Gewichtung der Bewertungsarten",
+    "ownedMethodsHint": "Damit werden Kaffees für Espresso oder Filter vorgeschlagen.",
     "about": "Über",
     "version": "Version {version}",
-    "built": "Erstellt {date}",
-    "saved": "Gespeichert"
+    "built": "Erstellt {date}"
   },
   "page": {
-    "notFound": "Seite nicht gefunden",
-    "comingSoon": "Bald verfügbar"
+    "notFound": "Seite nicht gefunden"
   },
   "bags": {
     "title": "Tüten",
     "add": "Tüte hinzufügen",
     "empty": "Noch keine Tüten. Füge den Kaffee hinzu, den du gerade trinkst.",
-    "products": "Alle Produkte",
-    "cupsLeft": "noch ~{count, plural, one {# Tasse} other {# Tassen}}",
     "daysSinceRoast": "{days, plural, one {# Tag} other {# Tage}} nach Röstung",
     "expiresIn": "Läuft in {days, plural, one {# Tag} other {# Tagen}} ab",
     "openToday": "Heute geöffnet",
@@ -255,18 +171,13 @@
     "notes": "Notizen"
   },
   "products": {
-    "title": "Produkte",
-    "add": "Produkt hinzufügen",
-    "editTitle": "Produkt bearbeiten",
-    "empty": "Noch keine Produkte.",
-    "bagsCount": "{count, plural, one {# Tüte} other {# Tüten}}",
-    "addFavourite": "Favorit hinzufügen",
-    "favouritesHint": "Schon Lieblingskaffees? Füge sie hinzu, ohne erst eine Tüte zu kaufen – die Empfehlungen gehen von ihnen aus."
+    "add": "Kaffee hinzufügen",
+    "editTitle": "Kaffee bearbeiten",
+    "addHint": "Für einen Kaffee, der nicht in der Bibliothek ist. Rösterei und Name genügen."
   },
   "product": {
     "roaster": "Rösterei",
     "name": "Name",
-    "origin": "Herkunft",
     "country": "Land",
     "region": "Region",
     "farm": "Farm",
@@ -281,123 +192,14 @@
     "labelNotes": "Geschmacksnoten auf dem Etikett",
     "unknown": "Unbekanntes Produkt",
     "favourite": "Favorit",
-    "favouriteHint": "Zählt für Empfehlungen als Kaffee, den du magst – auch ohne bewertete Tasse.",
+    "favouriteHint": "Zählt für Empfehlungen als Kaffee, den du magst, auch bevor du ihn bewertet hast.",
     "favouriteOn": "Zu deinen Favoriten hinzugefügt",
     "favouriteOff": "Aus deinen Favoriten entfernt"
-  },
-  "stats": {
-    "score": "Mehr-davon-Wert",
-    "less": "weniger",
-    "more": "mehr",
-    "noScore": "Noch nicht bewertet",
-    "levelCounts": "{n, plural, one {# Tasse} other {# Tassen}}: {swipe} gewischt · {stars} Sterne · {advanced} detailliert",
-    "starAvg": "Sterne-Schnitt",
-    "median": "Median",
-    "trimmed": "Getrimmtes Mittel",
-    "spread": "Streuung",
-    "byMethod": "Nach Methode",
-    "byBag": "Tüte für Tüte",
-    "trend": "Verlauf",
-    "profile": "Geschmacksprofil",
-    "excluded": "Ausgeschlossene Tassen",
-    "excludedManual": "als nicht repräsentativ markiert",
-    "excludedAuto": "automatisch: robuster z = {z}",
-    "includeOutliers": "Automatische Ausreißer einbeziehen",
-    "trimmedNote": "Zu wenige Tassen für die Ausreißererkennung; getrimmter Mittelwert angezeigt.",
-    "wishMore": "Du wünschst dir oft mehr {attr}.",
-    "wishLess": "Du wünschst dir oft weniger {attr}.",
-    "bestMethod": "Beste Zubereitung: {method}",
-    "bestMeal": "Passt am besten zu: {meal}"
-  },
-  "ratings": {
-    "timeline": "Tassen",
-    "empty": "Noch keine Tassen geloggt.",
-    "title": "Verlauf"
-  },
-  "log": {
-    "title": "Tasse loggen",
-    "mode": "Wo wurde er gemacht?",
-    "presets": "Deine Klassiker",
-    "bag": "Tüte",
-    "method": "Methode",
-    "addBag": "Tüte hinzufügen…",
-    "rate": "Bewerten",
-    "stars": "Sterne",
-    "starsValue": "{value} von 5 Sternen",
-    "meal": "Essen dazu",
-    "saved": "Tasse gespeichert",
-    "undone": "Entfernt",
-    "noBags": "Füge deine erste Tüte hinzu, um loszulegen.",
-    "pickStars": "Tippe auf die Sterne zum Bewerten.",
-    "pin": "Vorlage anheften",
-    "unpin": "Vorlage lösen",
-    "profile": "Geschmacksprofil",
-    "wishFor": "Wunsch für {attr}",
-    "flavours": "Aromen",
-    "wouldBuyAgain": "Wieder kaufen?",
-    "brewDetails": "Brühdetails",
-    "swipeHint": "Karte ziehen oder Knöpfe nutzen",
-    "afterRoast": "{days, plural, one {# Tag} other {# Tage}} nach Röstung",
-    "venue": "Café",
-    "addVenue": "Neues Café…",
-    "venueName": "Name des Cafés",
-    "drink": "Getränk",
-    "size": "Größe",
-    "bean": "Bohne",
-    "beanUnknown": "Unbekannt",
-    "beanHouse": "Hausmischung",
-    "cafeDetails": "Milch, Größe, Bohne & Preis",
-    "sameAsLastTime": "Wie letztes Mal hier",
-    "history": "Verlauf"
-  },
-  "brewField": {
-    "doseG": "Dosis (g)",
-    "waterG": "Wasser (g)",
-    "yieldG": "Ertrag (g)",
-    "grind": "Mahlgrad",
-    "tempC": "Temperatur (°C)",
-    "timeS": "Brühzeit (s)",
-    "milk": "Milch",
-    "orientation": "Ausrichtung",
-    "standard": "Standard",
-    "inverted": "Invertiert",
-    "filter": "Filter",
-    "paper": "Papier",
-    "metal": "Metall",
-    "steepS": "Ziehzeit (s)",
-    "bypassG": "Bypass-Wasser (g)",
-    "basket": "Sieb",
-    "flowControl": "Flow Control",
-    "pressure": "Druck",
-    "low": "Niedrig",
-    "medium": "Mittel",
-    "high": "Hoch",
-    "preinfusionS": "Preinfusion (s)",
-    "preheat": "Vorgeheizt"
-  },
-  "venues": {
-    "title": "Cafés",
-    "empty": "Cafés, in denen du einen Kaffee bewertest, erscheinen hier.",
-    "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
-    "all": "Alle Cafés"
-  },
-  "rating": {
-    "editTitle": "Tasse bearbeiten",
-    "deleted": "Tasse gelöscht",
-    "mealNote": "Notiz zum Essen",
-    "mealNoteHint": "z. B. Brezn",
-    "when": "Wann",
-    "timeOfDay": "Tageszeit",
-    "timeOfDayAuto": "Automatisch ({bucket})",
-    "notRepresentative": "Nicht repräsentativ",
-    "notRepresentativeHint": "Bleibt erhalten, zählt aber nicht in die Wertung (Maschinenproblem, krank, gehetzt …).",
-    "reason": "Grund",
-    "reasonHint": "z. B. Mühle verstopft"
   },
   "data": {
     "title": "Datensicherung",
     "exportJson": "Alles exportieren (JSON)",
-    "exportCsv": "Bewertungen als CSV",
+    "exportCsv": "Kaffee-Bewertungen als CSV",
     "importMode": "Importmodus",
     "merge": "Zusammenführen",
     "replace": "Ersetzen",
@@ -422,31 +224,16 @@
   "welcome": {
     "step": "Schritt {n} von {total}",
     "hello": "Willkommen bei CupLog",
-    "helloText": "Bewerte deinen Kaffee mit ein, zwei Tipps und finde heraus, was dir wirklich schmeckt. Wähle zuerst Sprache und Aussehen.",
+    "helloText": "Bewerte deine Kaffees direkt aus der Kaffee-Bibliothek und finde heraus, was dir wirklich schmeckt. Wähle zuerst Sprache und Aussehen.",
     "install": "CupLog auf den Startbildschirm",
-    "installWhy": "Die installierte App öffnet mit einem Tipp, hält deine Daten zuverlässiger und zeigt Erinnerungen beim Öffnen.",
+    "installWhy": "Die installierte App öffnet mit einem Tipp im Vollbild und bewahrt deine Daten zuverlässiger auf.",
     "ios1": "Tippe in Safari auf „Teilen“",
     "ios2": "Wähle „Zum Home-Bildschirm“",
     "ios3": "Öffne CupLog über das neue Symbol",
     "installButton": "CupLog installieren",
     "installMenu": "Nutze das Browsermenü: „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
     "notNow": "Jetzt nicht",
-    "gear": "Deine Ausrüstung & Bewertungsart",
-    "level": {
-      "swipe": "Wischen: am schnellsten – eine Geste pro Tasse.",
-      "stars": "Sterne: 0,5–5 Sterne, gut für jeden Tag.",
-      "advanced": "Detail: Sterne plus Stärke, Profil und Aromen."
-    },
-    "reminders": "Erinnerungen?",
-    "remindersText": "Soll CupLog dich beim Öffnen ans Bewerten erinnern?",
-    "remWeekdays": "An Werktagen, wenn du noch nichts eingetragen hast",
-    "remWeekends": "Am Wochenende, wenn nichts eingetragen ist",
-    "remFewer": "Wenn du weniger als {count} Tassen eingetragen hast",
-    "remBag": "Wenn eine offene Packung in {days, plural, one {# Tag} other {# Tagen}} abläuft",
-    "time": "Ab",
-    "remindersNote": "Erinnerungen erscheinen in CupLog, wenn du es öffnest. Ist die App geschlossen, meldet sich dein Handy nicht.",
-    "enableReminders": "Erinnerungen aktivieren",
-    "calendar": "Zusätzlich eine tägliche Erinnerung in meinen Kalender",
+    "gear": "Deine Zubereitung",
     "region": "Wo kaufst du Kaffee?",
     "regionText": "Mit einer Region wählst du Bohnen lokaler Röstereien aus, statt sie abzutippen.",
     "regionMunich": "Rund 200 Kaffees von Röstereien in und um München, auch offline.",
@@ -454,65 +241,31 @@
     "favourites": "Kaffees, die du schon liebst?",
     "favouritesText": "Füge jetzt deine Lieblingskaffees hinzu, damit die Empfehlungen von deinem Geschmack ausgehen – ohne erst eine Tüte zu kaufen und zu bewerten.",
     "favouritesList": "Deine Favoriten",
-    "favouritesManual": "Nicht im Katalog? Füge ihn später unter Tüten → Produkte → Favorit hinzufügen hinzu.",
-    "favouriteRemove": "{name} entfernen"
-  },
-  "reminder": {
-    "label": "Erinnerung",
-    "nothingLoggedBy": "Heute noch kein Kaffee eingetragen ☕ – deine Erinnerung um {time}",
-    "fewerThanBy": "{cups, plural, =0 {Noch keine Tasse} one {Erst # Tasse} other {Erst # Tassen}} heute – deine Erinnerung um {time}",
-    "afterLastLog": "Wie war die Tasse eben?",
-    "fixedDaily": "Zeit, einen Kaffee zu bewerten ☕ – deine Erinnerung um {time}",
-    "bagExpiring": "{days, plural, =0 {läuft heute ab} one {läuft morgen ab} other {läuft in # Tagen ab}}",
-    "logNow": "Jetzt eintragen",
-    "notToday": "Heute nicht"
-  },
-  "reminderRule": {
-    "title": "Erinnerungen",
-    "enabled": "Erinnere mich, wenn ich CupLog öffne",
-    "next": "Nächste Erinnerung: {when}",
-    "nothingLoggedBy": "Wenn noch nichts eingetragen ist",
-    "fewerThanBy": "Wenn weniger als {count} Tassen eingetragen sind",
-    "afterLastLog": "{hours} h nach einer Tasse, {from}–{to} (bei offener App)",
-    "fixedDaily": "Zu fester Zeit, ohne Bedingung",
-    "bagExpiring": "Wenn eine offene Packung in {days, plural, one {# Tag} other {# Tagen}} abläuft",
-    "days": "Tage",
-    "calendar": "Zum Kalender hinzufügen (.ics)",
-    "icsTitle": "Kaffee in CupLog bewerten ☕",
-    "icsText": "Öffne CupLog und trage deine Tasse ein.",
-    "everyDay": "täglich"
+    "favouritesManual": "Nicht im Katalog? Füge ihn später in der Bibliothek mit + hinzu.",
+    "favouriteRemove": "{name} entfernen",
+    "iosWebApp": "Lass „Als Web-App öffnen“ eingeschaltet und tippe auf Hinzufügen",
+    "gearHint": "Espresso- oder Filtergeräte lenken die Empfehlungen zu passend gerösteten Kaffees.",
+    "start": "Los geht's"
   },
   "chart": {
-    "table": "Als Tabelle anzeigen",
-    "effect": "Effekt",
-    "cups": "Tassen"
+    "table": "Als Tabelle anzeigen"
   },
   "insights": {
-    "empty": "Trag ein paar Tassen ein, dann erscheinen hier deine Auswertungen.",
-    "cups": "Tassen eingetragen",
-    "levels": "{swipe} gewischt · {stars} Sterne · {advanced} detailliert",
-    "homeCost": "Zu Hause",
-    "cafeCost": "Im Café",
-    "perCup": "pro Tasse",
-    "context": "Was deine Wertung beeinflusst",
-    "contextHint": "Bereinigt um Bohne und Frische: + heißt, dir schmeckt der Kaffee in dieser Situation besser.",
-    "byMeal": "Zum Essen",
-    "byTime": "Tageszeit",
-    "byMethod": "Zubereitung",
-    "byDrink": "Café-Getränke",
-    "needMore": "Trag mindestens {n} Tassen ein, um zu sehen, was deine Wertung beeinflusst.",
-    "freshness": "Frische",
-    "peak": "Dein Kaffee schmeckt dir am besten etwa {days, plural, one {# Tag} other {# Tage}} nach der Röstung.",
-    "dayTick": "{days} T",
-    "daysAfterRoast": "{days, plural, one {# Tag} other {# Tage}} nach Röstung",
-    "daysCol": "Tage nach Röstung",
-    "beans": "Deine Bohnen",
-    "beanHint": "Bohnenwertungen rechnen Essen, Tageszeit, Zubereitung und Frische heraus.",
-    "costPerCup": "{cost} pro Tasse",
+    "empty": "Bewerte ein paar Kaffees, dann erscheint hier deine Statistik.",
     "distribution": "Wie du bewertest",
-    "profile": "Dein Geschmack",
-    "likedTags": "Aromen in Tassen, die dir geschmeckt haben",
-    "venues": "Beste Cafés je Getränk"
+    "likedTags": "Aromen in Kaffees mit 4 ★ oder mehr",
+    "toLibrary": "Zur Bibliothek",
+    "rated": "Bewertete Kaffees",
+    "mean": "Schnitt ★",
+    "favourites": "Favoriten",
+    "top": "Deine besten Kaffees",
+    "starsCol": "Sterne",
+    "coffeesCol": "Kaffees",
+    "byRoaster": "Nach Rösterei",
+    "byOrigin": "Nach Herkunft",
+    "byProcess": "Nach Aufbereitung",
+    "byRoast": "Nach Röstgrad",
+    "groupValue": "{label}: im Schnitt {value} Sterne, {count, plural, one {# Kaffee} other {# Kaffees}}"
   },
   "region": {
     "munich": "München",
@@ -630,5 +383,47 @@
     },
     "restore": "Ausgeblendete Kaffees wieder zeigen",
     "restored": "Ausgeblendete Kaffees sind wieder da"
+  },
+  "library": {
+    "search": "Kaffees suchen",
+    "searchHint": "Rösterei, Kaffee, Herkunft, Aroma …",
+    "filter": "Anzeigen",
+    "all": "Alle",
+    "rated": "Bewertet",
+    "unrated": "Unbewertet",
+    "favourites": "♥",
+    "roaster": "Rösterei",
+    "allRoasters": "Alle Röstereien",
+    "count": "{count, plural, =0 {Keine Kaffees} one {# Kaffee} other {# Kaffees}}",
+    "noMatch": "Kein Kaffee in der Bibliothek passt.",
+    "noneRated": "Du hast noch keinen Kaffee bewertet. Wähle einen unter „Alle“ und tippe auf die Sterne.",
+    "noCatalog": "Noch ist keine Kaffee-Bibliothek geladen. Lade den Münchner Katalog in den Einstellungen oder füge eigene Kaffees hinzu.",
+    "rate": "Bewerten",
+    "own": "Von dir hinzugefügt",
+    "ownHint": "Diesen Kaffee hast du selbst hinzugefügt; er ist nicht in der Bibliothek.",
+    "showMore": "Mehr anzeigen ({shown} von {total})",
+    "addMissing": "Kaffee nicht in der Bibliothek?",
+    "addNamed": "„{name}“ hinzufügen",
+    "addMissingHint": "Füge ihn selbst hinzu und bewerte ihn."
+  },
+  "rate": {
+    "yourRating": "Deine Bewertung",
+    "ratedOn": "Bewertet am {date}",
+    "tapHint": "Tippe auf einen Stern; die linke Hälfte gibt einen halben.",
+    "pickStars": "Noch nicht bewertet",
+    "starsValue": "{value} von 5 Sternen",
+    "addDetails": "Aromen und Notiz hinzufügen",
+    "flavours": "Aromen, die du schmeckst",
+    "note": "Notiz",
+    "notePlaceholder": "Wie bereitest du ihn zu, was magst du daran?",
+    "save": "Bewertung speichern",
+    "update": "Bewertung ändern",
+    "clear": "Bewertung entfernen",
+    "saved": "Bewertung gespeichert",
+    "updated": "Bewertung geändert",
+    "cleared": "Bewertung entfernt"
+  },
+  "coffee": {
+    "noBags": "Noch keine Tüte dieses Kaffees. Füge eine hinzu, wenn du ihn kaufst, um Röstdatum und Frische zu verfolgen."
   }
 }

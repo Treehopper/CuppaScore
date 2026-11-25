@@ -31,11 +31,11 @@
   <p class="small">
     {#if rec.pricePerKg !== null}
       <strong>{t('discover.perKg', { price: eur(rec.pricePerKg) })}</strong>
-      {#if c.priceEur !== null && c.weightG}<span class="muted"> · {eur(c.priceEur)} / {c.weightG} g</span>{/if}
+      {#if c.priceEur !== null && c.weightG}<span class="muted">{` · ${eur(c.priceEur)} / ${c.weightG} g`}</span>{/if}
     {:else}
       <span class="muted">{t('discover.noPrice')}</span>
     {/if}
-    {#if c.roasterCity}<span class="muted"> · {c.roasterCity}</span>{/if}
+    {#if c.roasterCity}<span class="muted">{` · ${c.roasterCity}`}</span>{/if}
   </p>
   <div class="actions">
     <button type="button" class="icon-text" aria-pressed={rec.wishlisted} onclick={() => onwish(!rec.wishlisted)}>

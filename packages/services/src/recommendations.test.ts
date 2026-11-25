@@ -1,5 +1,4 @@
 import { CATALOG_CSV_COLUMNS } from '@cuplog/core';
-import { makeRating } from '@cuplog/core/testing';
 import { describe, expect, it } from 'vitest';
 import { preferredRoastFor, usualPricePerKg } from './recommendations';
 import { makeTestService } from './testing';
@@ -22,12 +21,11 @@ async function setup() {
   await t.svc.importCatalogCsv(CSV);
   const guji = await t.svc.addProduct({ roaster: 'Vits der Kaffee', name: 'Guji', catalogId: 'vits-guji', labelNotes: ['Blaubeere', 'Jasmin'], process: 'natural', roastLevel: 1, origin: { country: 'Äthiopien' } });
   const brasil = await t.svc.addProduct({ roaster: 'Wildkaffee', name: 'Brasil', catalogId: 'wild-brasil', process: 'natural', roastLevel: 3 });
-  const gb = await t.svc.addBag({ productId: guji.id, priceEur: 16.9, weightG: 250 });
-  const bb = await t.svc.addBag({ productId: brasil.id, priceEur: 14.5, weightG: 250 });
-  for (let i = 0; i < 3; i++) {
-    await t.svc.logRating({ level: 'stars', overall: 5, source: 'home', bagId: gb.id, brew: { method: 'v60' } });
-    await t.svc.logRating({ level: 'stars', overall: 1.5, source: 'home', bagId: bb.id, brew: { method: 'v60' } });
-  }
+  await t.svc.addBag({ productId: guji.id, priceEur: 16.9, weightG: 250 });
+  await t.svc.addBag({ productId: brasil.id, priceEur: 14.5, weightG: 250 });
+  await t.svc.rateCoffee({ productId: guji.id }, { stars: 5 });
+  await t.svc.rateCoffee({ productId: brasil.id }, { stars: 1.5 });
+  await t.svc.updateSettings({ ownedMethods: ['v60'] });
   return { ...t, guji, brasil };
 }
 
@@ -49,7 +47,7 @@ describe('getRecommendations', () => {
     expect(r).toMatchObject({ ratedProducts: 2, coldStart: true });
   });
 
-  it('uses favourites without cups as liked coffees; your cups win once there are some', async () => {
+  it('uses unrated favourites as liked coffees; your rating wins once there is one', async () => {
     const t = makeTestService('2026-10-18T09:00:00+02:00');
     await t.svc.importCatalogCsv(CSV);
     const brasil = await t.svc.addProduct({ roaster: 'Wildkaffee', name: 'Brasil', catalogId: 'wild-brasil', process: 'natural', roastLevel: 3, labelNotes: ['Schokolade', 'Haselnuss'], favourite: true });
@@ -59,8 +57,8 @@ describe('getRecommendations', () => {
     expect(r.items[0]!.item.id).toBe('dallmayr-crema');
     expect(r.items[0]!.similarProduct?.id).toBe(brasil.id);
 
-    const bag = await t.svc.addBag({ productId: brasil.id });
-    await t.svc.logRating({ level: 'stars', overall: 1, source: 'home', bagId: bag.id, brew: { method: 'v60' } });
+    await t.svc.updateSettings({ ownedMethods: ['v60'] });
+    await t.svc.rateCoffee({ productId: brasil.id }, { stars: 1 });
     expect((await t.svc.getRecommendations()).items[0]!.item.id).not.toBe('dallmayr-crema');
   });
 
@@ -106,11 +104,11 @@ describe('getRecommendations', () => {
 });
 
 describe('inputs', () => {
-  it('preferred roast from the methods you use', () => {
-    const r = (method: 'v60' | 'espressoMachine' | 'aeropress') => makeRating({ brew: { method } });
-    expect(preferredRoastFor([r('v60'), r('v60'), r('espressoMachine')])).toEqual(['espresso', 'filter']);
-    expect(preferredRoastFor([r('v60'), r('v60'), r('v60'), r('espressoMachine')])).toEqual(['filter']);
-    expect(preferredRoastFor([r('aeropress')])).toEqual([]);
+  it('preferred roast from the gear you own', () => {
+    expect(preferredRoastFor(['v60', 'aeropress'])).toEqual(['filter']);
+    expect(preferredRoastFor(['flairNeo'])).toEqual(['espresso']);
+    expect(preferredRoastFor(['v60', 'espressoMachine'])).toEqual([]);
+    expect(preferredRoastFor(['aeropress'])).toEqual([]);
     expect(preferredRoastFor([])).toEqual([]);
   });
 

@@ -30,8 +30,8 @@ describe('catalog', () => {
   it("never touches the user's products, bags or ratings", async () => {
     const { svc, repos } = makeTestService();
     const p = await svc.addProduct({ roaster: 'Vits der Kaffee', name: 'Guji', catalogId: 'vits-guji' });
-    const b = await svc.addBag({ productId: p.id });
-    await svc.logRating({ level: 'swipe', swipe: 'more', source: 'home', bagId: b.id, brew: { method: 'aeropress' } });
+    await svc.addBag({ productId: p.id });
+    await svc.rateCoffee({ productId: p.id }, { stars: 4 });
     const before = JSON.stringify([await repos.products.list('local'), await repos.bags.list('local'), await repos.ratings.list('local')]);
     await svc.importCatalogCsv(csv(line('vits-guji', 'Guji', '2026-12-01')), 'mine.csv');
     expect(JSON.stringify([await repos.products.list('local'), await repos.bags.list('local'), await repos.ratings.list('local')])).toBe(before);

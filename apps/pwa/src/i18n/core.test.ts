@@ -19,15 +19,14 @@ describe('i18n core', () => {
     expect(tr.t('de', 'common.cups', { count: 1 })).toBe('1 Tasse');
     expect(tr.t('de', 'common.cups', { count: 3 })).toBe('3 Tassen');
     expect(tr.t('es', 'common.cups', { count: 3 })).toBe('3 tazas');
-    expect(tr.t('it', 'meal.sweet')).toBe('Dolce');
+    expect(tr.t('it', 'flavour.chocolate')).toBe('Cioccolato');
   });
 
   it('README §11 vocabulary', () => {
     expect(tr.t('de', 'brew.moka')).toBe('Espressokocher');
     expect(tr.t('it', 'brew.frenchPress')).toBe('Caffettiera a stantuffo');
-    expect(tr.t('es', 'drink.batch')).toBe('Café de filtro');
-    expect(tr.t('it', 'source.cafe')).toBe('Bar');
-    expect(tr.t('es', 'swipe.less')).toBe('Menos de esto');
+    expect(tr.t('it', 'process.natural')).toBe('Naturale');
+    expect(tr.t('es', 'roastLevel.3')).toBe('Oscuro');
     expect(tr.t('de', 'flavour.nutty')).toBe('Nussig');
   });
 

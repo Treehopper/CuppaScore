@@ -106,35 +106,16 @@ export async function importAll(repos: Repositories, ctx: Ctx, raw: unknown, mod
 }
 
 export const RATINGS_CSV_HEADER = [
-  'id', 'ratedAt', 'level', 'source', 'roaster', 'product', 'bag', 'venue', 'method', 'drink', 'milk',
-  'doseG', 'waterG', 'yieldG', 'grind', 'tempC', 'timeS', 'swipe', 'overall', 'strength',
-  'acidity', 'sweetness', 'bitterness', 'body', 'aftertaste', 'flavourTags', 'meal', 'mealNote',
-  'wouldBuyAgain', 'timeOfDay', 'daysSinceRoast', 'excluded', 'excludeReason', 'note',
+  'productId', 'catalogId', 'roaster', 'name', 'origin', 'process', 'roastLevel', 'stars', 'flavourTags', 'favourite', 'ratedAt', 'note',
 ] as const;
 
-/** Ratings as CSV for spreadsheets (E2). Enum keys stay untranslated. */
+/** Your coffee ratings as CSV for spreadsheets (E2), best first. Enum keys stay untranslated. */
 export async function exportRatingsCsv(repos: Repositories, ctx: Ctx): Promise<string> {
-  const o = ctx.ownerId;
-  const [ratings, products, bags, venues] = await Promise.all([
-    repos.ratings.list(o),
-    repos.products.list(o, { includeDeleted: true }),
-    repos.bags.list(o, { includeDeleted: true }),
-    repos.venues.list(o, { includeDeleted: true }),
+  const products = (await repos.products.list(ctx.ownerId)).filter((p) => p.rating);
+  products.sort((a, b) => b.rating!.stars - a.rating!.stars || a.rating!.ratedAt.localeCompare(b.rating!.ratedAt));
+  const rows = products.map((p) => [
+    p.id, p.catalogId, p.roaster, p.name, [p.origin.country, p.origin.region].filter(Boolean).join(', '), p.process, p.roastLevel,
+    p.rating!.stars, p.rating!.flavourTags.join(' '), p.favourite, p.rating!.ratedAt, p.rating!.note,
   ]);
-  const P = new Map(products.map((p) => [p.id, p]));
-  const B = new Map(bags.map((b) => [b.id, b]));
-  const V = new Map(venues.map((v) => [v.id, v]));
-  ratings.sort((a, b) => Date.parse(a.ratedAt) - Date.parse(b.ratedAt));
-  const rows = ratings.map((r) => {
-    const p = r.productId ? P.get(r.productId) : undefined;
-    return [
-      r.id, r.ratedAt, r.level, r.source, p?.roaster, p?.name, r.bagId ? B.get(r.bagId)?.label : undefined,
-      r.venueId ? V.get(r.venueId)?.name : undefined, r.brew?.method, r.cafe?.drink, r.brew?.milk ?? r.cafe?.milk,
-      r.brew?.doseG, r.brew?.waterG, r.brew?.yieldG, r.brew?.grind, r.brew?.tempC, r.brew?.timeS,
-      r.swipe, r.overall, r.strength, r.profile?.acidity, r.profile?.sweetness, r.profile?.bitterness,
-      r.profile?.body, r.profile?.aftertaste, r.flavourTags?.join(' '), r.meal.type, r.meal.note,
-      r.wouldBuyAgain, r.timeOfDay, r.derived?.daysSinceRoast, r.excluded, r.excludeReason, r.note,
-    ];
-  });
   return toCsv([[...RATINGS_CSV_HEADER], ...rows]);
 }

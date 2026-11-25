@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { loadCatalog } from './helpers';
+import { loadCatalog, openFromLibrary } from './helpers';
 
 test('Discover: no catalog → link to Settings', async ({ page }) => {
   await page.goto('./#/discover');
@@ -10,11 +10,9 @@ test('Discover: no catalog → link to Settings', async ({ page }) => {
 
 test('Discover: suggestions from a favourite, why-text, wishlist, dismiss + undo, filters, bought it (D1–D8)', async ({ page }) => {
   await loadCatalog(page);
-  await page.goto('./#/products/new?favourite=1');
-  await page.getByLabel('Find in catalog').fill('vits ethiopia bonga');
-  await page.getByTestId('catalog-result').first().click();
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'Äthiopien Bonga Forest' })).toBeVisible();
+  await openFromLibrary(page, 'vits ethiopia bonga', 'Äthiopien Bonga Forest');
+  await page.getByTestId('favourite-toggle').click();
+  await expect(page.getByTestId('favourite-toggle')).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('link', { name: 'Discover' }).click();
   await expect(page.getByTestId('cold-start')).toContainText('1 of 5');

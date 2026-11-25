@@ -41,7 +41,7 @@ test('scan in Add bag: unknown code → add the product with the barcode, next s
   await fakeCamera(page, UNKNOWN);
   await page.goto('./#/bags/new');
   await page.getByTestId('scan-barcode').click();
-  await expect(page.getByRole('heading', { name: 'Add product' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { name: 'Add coffee' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('New barcode')).toBeVisible();
   await expect(page.getByTestId('product-barcode')).toHaveValue(UNKNOWN);
   await page.getByLabel('Roaster').fill('Dallmayr');

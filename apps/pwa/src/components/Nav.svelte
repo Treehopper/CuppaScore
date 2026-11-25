@@ -4,8 +4,8 @@
   import Icon, { type IconName } from './Icon.svelte';
 
   const ITEMS: { path: string; key: string; icon: IconName; match: string[] }[] = [
-    { path: '/log', key: 'nav.log', icon: 'cup', match: ['', 'log', 'ratings', 'venues'] },
-    { path: '/bags', key: 'nav.bags', icon: 'bag', match: ['bags', 'products'] },
+    { path: '/library', key: 'nav.library', icon: 'library', match: ['', 'library', 'products'] },
+    { path: '/bags', key: 'nav.bags', icon: 'bag', match: ['bags'] },
     { path: '/stats', key: 'nav.stats', icon: 'chart', match: ['stats'] },
     { path: '/discover', key: 'nav.discover', icon: 'compass', match: ['discover'] },
     { path: '/settings', key: 'nav.settings', icon: 'gear', match: ['settings', 'about'] },

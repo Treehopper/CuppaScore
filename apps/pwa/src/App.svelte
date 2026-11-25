@@ -1,24 +1,18 @@
 <script lang="ts">
   import Nav from './components/Nav.svelte';
-  import ReminderBanner from './components/ReminderBanner.svelte';
   import Toasts from './components/Toasts.svelte';
   import UpdateBanner from './components/UpdateBanner.svelte';
   import { applyLangEffect } from './i18n/i18n.svelte';
   import { router } from './lib/router.svelte';
   import { api } from './lib/api';
-  import { reminders } from './lib/reminders.svelte';
   import BagDetailPage from './pages/BagDetailPage.svelte';
   import BagFormPage from './pages/BagFormPage.svelte';
   import BagsPage from './pages/BagsPage.svelte';
+  import CoffeePage from './pages/CoffeePage.svelte';
   import DiscoverPage from './pages/DiscoverPage.svelte';
-  import LogPage from './pages/log/LogPage.svelte';
+  import LibraryPage from './pages/LibraryPage.svelte';
   import NotFound from './pages/NotFound.svelte';
-  import ProductDetailPage from './pages/ProductDetailPage.svelte';
   import ProductFormPage from './pages/ProductFormPage.svelte';
-  import ProductsPage from './pages/ProductsPage.svelte';
-  import RatingPage from './pages/RatingPage.svelte';
-  import RatingsPage from './pages/RatingsPage.svelte';
-  import VenuesPage from './pages/VenuesPage.svelte';
   import WelcomePage from './pages/WelcomePage.svelte';
   import SettingsPage from './pages/SettingsPage.svelte';
   import StatsPage from './pages/StatsPage.svelte';
@@ -27,8 +21,9 @@
 
   applyThemeEffect();
   applyLangEffect();
-  reminders.start();
   void syncRegionCatalog();
+  // cups from the old per-cup log become coffee ratings (once per install)
+  void api().adoptCupRatings().catch((e: unknown) => console.warn('adopting cup ratings failed', e));
 
   // first launch from the home screen / root URL opens the welcome flow; deep links skip it
   if (router.current.segments.length === 0) {
@@ -40,16 +35,19 @@
   }
 
   const route = $derived(router.current);
-  const section = $derived(route.segments[0] ?? 'log');
+  const section = $derived(route.segments[0] ?? 'library');
   const sub = $derived(route.segments[1]);
   const action = $derived(route.segments[2]);
 </script>
 
 <UpdateBanner />
-{#if section !== 'welcome'}<ReminderBanner />{/if}
 <main>
-  {#if section === 'log'}
-    <LogPage />
+  {#if section === 'library'}
+    {#if sub}
+      {#key sub}<CoffeePage catalogId={sub} />{/key}
+    {:else}
+      <LibraryPage />
+    {/if}
   {:else if section === 'bags'}
     {#if !sub}
       <BagsPage />
@@ -64,7 +62,7 @@
     {/if}
   {:else if section === 'products'}
     {#if !sub}
-      <ProductsPage />
+      <LibraryPage />
     {:else if sub === 'new'}
       <ProductFormPage />
     {:else if action === 'edit'}
@@ -72,20 +70,10 @@
         {#await api().getProduct(sub) then p}<ProductFormPage initial={p} />{:catch}<NotFound />{/await}
       {/key}
     {:else}
-      {#key sub}<ProductDetailPage id={sub} />{/key}
+      {#key sub}<CoffeePage productId={sub} />{/key}
     {/if}
   {:else if section === 'welcome'}
     <WelcomePage />
-  {:else if section === 'ratings'}
-    {#if !sub}
-      <RatingsPage />
-    {:else}
-      {#key sub}
-        {#await api().getRating(sub) then r}<RatingPage initial={r} />{:catch}<NotFound />{/await}
-      {/key}
-    {/if}
-  {:else if section === 'venues'}
-    <VenuesPage />
   {:else if section === 'stats'}
     <StatsPage />
   {:else if section === 'discover'}

@@ -1,167 +1,78 @@
-import {
-  aggregate,
-  bagCostPerCup,
-  DEFAULT_DOSE_G,
-  fitContextModel,
-  PROFILE_ATTRS,
-  type AggregateOptions,
-  type Bag,
-  type Drink,
-  type Effect,
-  type FlavourTag,
-  type Product,
-  type ProfileAttr,
-  type Rating,
-  type RatingLevel,
-  type Venue,
-  type Wish,
-} from '@cuplog/core';
-import { MIN_CONTEXT_CUPS } from '@cuplog/core/vocab';
+import type { CatalogProduct, FlavourTag, Product } from '@cuplog/core';
 
-export { MIN_CONTEXT_CUPS };
+/** Stats screen (README §9.3 item 3): what your coffee ratings say about your taste. */
 
-
-export interface ProductInsight {
-  productId: string;
-  /** context-neutral bean score μ + product_i (null below MIN_CONTEXT_CUPS) */
-  beanScore: number | null;
-  /** recency-weighted raw score */
-  score: number | null;
-  cups: number;
-  /** mean cost per cup over its bags with a price */
-  costPerCup: number | null;
-}
-
-export interface VenueRanking {
-  drink: Drink;
-  venues: { venueId: string; score: number | null; n: number }[];
+export interface GroupStars {
+  /** roaster name, ISO country code (or your own wording), process or roast level 1–3 */
+  key: string;
+  n: number;
+  meanStars: number;
 }
 
 export interface InsightsView {
-  cups: number;
-  byLevel: Record<RatingLevel, number>;
-  /** star histogram (0.5 … 5) and swipe counts — C6/§9.3 rating distribution */
-  distribution: { stars: { value: number; n: number }[]; swipe: { more: number; less: number } };
-  /** context model (README §5.4): effects, freshness curve; null with too few cups */
-  context: { mu: number; n: number; effects: Effect[]; freshness: { day: number; effect: number }[] | null } | null;
-  products: ProductInsight[];
-  /** taste profile summary (C7) from advanced ratings and liked cups */
-  profile: {
-    attrs: Partial<Record<ProfileAttr, number>>;
-    /** "you often want it sweeter": wish counts per attribute */
-    wishes: { attr: ProfileAttr; more: number; justRight: number; less: number }[];
-    /** flavour tags of cups you liked (p > 0), most frequent first */
-    likedTags: { tag: FlavourTag; n: number }[];
-    n: number;
-  };
-  /** café: venue ranking per drink (C9) and the average price paid */
-  cafe: { ranking: VenueRanking[]; avgPriceEur: number | null; cups: number };
+  rated: number;
+  favourites: number;
+  meanStars: number | null;
+  /** star histogram 0.5 … 5 */
+  distribution: { value: number; n: number }[];
+  /** best rated first, up to 10 */
+  top: { productId: string; roaster: string; name: string; stars: number }[];
+  byRoaster: GroupStars[];
+  /** blends count for each origin */
+  byOrigin: GroupStars[];
+  byProcess: GroupStars[];
+  byRoast: GroupStars[];
+  /** flavour tags of coffees you rated 4 ★ or more, most frequent first */
+  likedTags: { tag: FlavourTag; n: number }[];
 }
 
-export interface InsightsInput {
-  ratings: Rating[];
-  bags: Bag[];
-  products: Product[];
-  venues: Venue[];
-  aopts: AggregateOptions;
-}
+export const LIKED_STARS = 4;
 
-const mean = (xs: number[]): number | null => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-
-export function buildInsights({ ratings, bags, products, venues, aopts }: InsightsInput): InsightsView {
-  const live = ratings.filter((r) => !r.deletedAt);
-  const counted = live.filter((r) => !r.excluded);
-  const all = aggregate(live, aopts);
-
-  // distribution
-  const starBins = new Map<number, number>();
-  for (let v = 0.5; v <= 5; v += 0.5) starBins.set(v, 0);
-  const swipe = { more: 0, less: 0 };
-  for (const r of counted) {
-    if (r.level === 'swipe' && r.swipe) swipe[r.swipe]++;
-    else if (r.overall !== undefined) starBins.set(r.overall, (starBins.get(r.overall) ?? 0) + 1);
-  }
-
-  // context model
-  const model =
-    counted.length >= MIN_CONTEXT_CUPS
-      ? fitContextModel(counted, {
-          nowMs: aopts.nowMs,
-          halfLifeDays: aopts.halfLifeDays,
-          calibration: aopts.calibration,
-          confidence: aopts.confidence,
-        })
-      : null;
-
-  // products: bean score, raw score, cost per cup
-  const productInsights: ProductInsight[] = products.map((p) => {
-    const rs = counted.filter((r) => r.productId === p.id);
-    const costs: number[] = [];
-    for (const b of bags.filter((x) => x.productId === p.id)) {
-      const cups = rs.filter((r) => r.bagId === b.id);
-      const doses = cups.map((r) => r.brew?.doseG).filter((d): d is number => typeof d === 'number');
-      const c = bagCostPerCup(b, cups.length, mean(doses) ?? DEFAULT_DOSE_G);
-      if (c !== null) costs.push(c);
+function groups(items: readonly { keys: string[]; stars: number }[]): GroupStars[] {
+  const acc = new Map<string, { n: number; sum: number }>();
+  for (const { keys, stars } of items) {
+    for (const k of new Set(keys)) {
+      const g = acc.get(k) ?? { n: 0, sum: 0 };
+      acc.set(k, { n: g.n + 1, sum: g.sum + stars });
     }
-    return {
-      productId: p.id,
-      beanScore: model?.beanScores[p.id] ?? null,
-      score: rs.length ? aggregate(rs, aopts).currentScore : null,
-      cups: rs.length,
-      costPerCup: mean(costs),
-    };
-  });
-  productInsights.sort((a, b) => (b.beanScore ?? b.score ?? -2) - (a.beanScore ?? a.score ?? -2));
-
-  // taste profile (C7)
-  const series = new Map(all.series.map((s) => [s.ratingId, s.p]));
-  const tagCounts = new Map<FlavourTag, number>();
-  for (const r of counted) {
-    if ((series.get(r.id) ?? 0) <= 0) continue;
-    for (const tag of r.flavourTags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
   }
-  const wishes = PROFILE_ATTRS.map((attr) => {
-    const w = all.wishes[attr] ?? ({} as Partial<Record<Wish, number>>);
-    return { attr, more: w.more ?? 0, justRight: w.justRight ?? 0, less: w.less ?? 0 };
-  }).filter((w) => w.more + w.justRight + w.less > 0);
+  return [...acc]
+    .map(([key, g]) => ({ key, n: g.n, meanStars: Math.round((g.sum / g.n) * 100) / 100 }))
+    .sort((a, b) => b.meanStars - a.meanStars || b.n - a.n || a.key.localeCompare(b.key));
+}
 
-  // café: venue ranking per drink
-  const cafeCups = counted.filter((r) => r.source === 'cafe' && r.cafe && r.venueId);
-  const drinks = [...new Set(cafeCups.map((r) => r.cafe!.drink))];
-  const known = new Set(venues.map((v) => v.id));
-  const ranking: VenueRanking[] = drinks
-    .map((drink) => {
-      const byVenue = new Map<string, Rating[]>();
-      for (const r of cafeCups) {
-        if (r.cafe!.drink !== drink || !known.has(r.venueId!)) continue;
-        byVenue.set(r.venueId!, [...(byVenue.get(r.venueId!) ?? []), r]);
-      }
-      const list = [...byVenue].map(([venueId, rs]) => ({
-        venueId,
-        n: rs.length,
-        score: aggregate(rs, { ...aopts, outlierMethod: 'off', outlierReference: undefined }).currentScore,
-      }));
-      list.sort((a, b) => (b.score ?? -2) - (a.score ?? -2) || b.n - a.n);
-      return { drink, venues: list };
-    })
-    .sort((a, b) => b.venues.reduce((s, v) => s + v.n, 0) - a.venues.reduce((s, v) => s + v.n, 0));
+export function buildInsights(i: { products: readonly Product[]; catalog: readonly CatalogProduct[] }): InsightsView {
+  const catalog = new Map(i.catalog.map((c) => [c.id, c]));
+  const live = i.products.filter((p) => !p.deletedAt);
+  const rated = live
+    .filter((p) => p.rating)
+    .map((p) => ({ p, c: p.catalogId ? catalog.get(p.catalogId) : undefined, stars: p.rating!.stars }));
+
+  const distribution = Array.from({ length: 10 }, (_, k) => {
+    const value = (k + 1) / 2;
+    return { value, n: rated.filter((r) => r.stars === value).length };
+  });
+  const tagCounts = new Map<FlavourTag, number>();
+  for (const r of rated) if (r.stars >= LIKED_STARS) for (const t of r.p.rating!.flavourTags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
 
   return {
-    cups: live.length,
-    byLevel: all.byLevel,
-    distribution: { stars: [...starBins].map(([value, n]) => ({ value, n })), swipe },
-    context: model ? { mu: model.mu, n: model.n, effects: model.effects, freshness: model.freshness } : null,
-    products: productInsights,
-    profile: {
-      attrs: all.profile ?? {},
-      wishes,
-      likedTags: [...tagCounts].map(([tag, n]) => ({ tag, n })).sort((a, b) => b.n - a.n || a.tag.localeCompare(b.tag)),
-      n: all.byLevel.advanced,
-    },
-    cafe: {
-      ranking,
-      avgPriceEur: mean(cafeCups.map((r) => r.cafe!.priceEur).filter((p): p is number => typeof p === 'number')),
-      cups: cafeCups.length,
-    },
+    rated: rated.length,
+    favourites: live.filter((p) => p.favourite).length,
+    meanStars: rated.length ? Math.round((rated.reduce((a, r) => a + r.stars, 0) / rated.length) * 100) / 100 : null,
+    distribution,
+    top: [...rated]
+      .sort((a, b) => b.stars - a.stars || b.p.rating!.ratedAt.localeCompare(a.p.rating!.ratedAt))
+      .slice(0, 10)
+      .map((r) => ({ productId: r.p.id, roaster: r.p.roaster, name: r.p.name, stars: r.stars })),
+    byRoaster: groups(rated.map((r) => ({ keys: [r.p.roaster], stars: r.stars }))),
+    byOrigin: groups(
+      rated.map((r) => ({
+        keys: r.c?.originCountries.length ? r.c.originCountries : r.p.origin.country ? [r.p.origin.country] : [],
+        stars: r.stars,
+      })),
+    ),
+    byProcess: groups(rated.map((r) => ({ keys: r.p.process ? [r.p.process] : [], stars: r.stars }))),
+    byRoast: groups(rated.map((r) => ({ keys: r.p.roastLevel ? [String(r.p.roastLevel)] : [], stars: r.stars }))),
+    likedTags: [...tagCounts].map(([tag, n]) => ({ tag, n })).sort((a, b) => b.n - a.n || a.tag.localeCompare(b.tag)),
   };
 }

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { addBag, loadCatalog } from './helpers';
+import { loadCatalog } from './helpers';
 
 // Owner feedback F1: long German / pseudo-locale labels must never overlap or be clipped at 360 px.
 
@@ -94,24 +94,24 @@ for (const locale of ['de', 'en-XA']) {
       }, locale);
     };
 
-    test('log screen (all levels) and café mode', async ({ page }) => {
-      await addBag(page);
+    test('library, a coffee with its rating form, stats', async ({ page }) => {
+      await loadCatalog(page);
       await useLocale(page);
-      await page.goto('./#/log');
+      await page.goto('./#/library');
       await page.reload();
-      const levels = page.locator('[aria-labelledby="rate-level"] [role="radio"]');
-      await expect(levels).toHaveCount(3);
-      for (let i = 0; i < 3; i++) {
-        await levels.nth(i).click();
-        await page.locator('details').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
-        expect(await textProblems(page), `level ${i}`).toEqual([]);
-      }
-      await page.goto('./#/log?mode=cafe');
-      await page.locator('details').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
-      expect(await textProblems(page)).toEqual([]);
+      await expect(page.getByTestId('library-item').first()).toBeVisible();
+      expect(await textProblems(page), 'library').toEqual([]);
+      await page.getByTestId('library-item').first().click();
+      await page.locator('[data-star="4"]').click();
+      await page.getByTestId('coffee-rating').getByRole('button').first().click();
+      expect(await textProblems(page), 'coffee').toEqual([]);
+      await page.getByTestId('rating-save').click();
+      await page.goto('./#/stats');
+      await page.locator('h1').first().waitFor();
+      expect(await textProblems(page), 'stats').toEqual([]);
     });
 
-    for (const path of ['#/products/new', '#/bags/new', '#/settings', '#/bags', '#/ratings', '#/stats', '#/venues', '#/discover']) {
+    for (const path of ['#/library', '#/products/new', '#/bags/new', '#/settings', '#/bags', '#/stats', '#/discover']) {
       test(path, async ({ page }) => {
         await page.goto('./#/bags');
         await useLocale(page);
@@ -141,7 +141,7 @@ for (const locale of ['de', 'en-XA']) {
       await useLocale(page);
       await page.goto('./#/welcome');
       await page.reload();
-      for (let step = 0; step < 6; step++) {
+      for (let step = 0; step < 5; step++) {
         await page.locator('h1').first().waitFor();
         expect(await textProblems(page), `step ${step}`).toEqual([]);
         const next = page.getByTestId('welcome-next');

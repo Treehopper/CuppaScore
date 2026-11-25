@@ -3,7 +3,7 @@
   import { t } from '../i18n/i18n.svelte';
   import { bagTitle } from '../lib/labels';
   import BagBadges from './BagBadges.svelte';
-  import ScoreGauge from './ScoreGauge.svelte';
+  import StarsBadge from './StarsBadge.svelte';
 
   let { view }: { view: BagView } = $props();
 </script>
@@ -13,14 +13,10 @@
     <strong>{bagTitle(view)}</strong>
     <BagBadges {view} />
   </div>
-  {#if view.cups > 0}<ScoreGauge score={view.score} compact />{/if}
   <div class="meta small muted">
-    <span>{t('common.cups', { count: view.cups })}</span>
+    {#if view.product?.rating}<StarsBadge stars={view.product.rating.stars} />{/if}
     {#if view.freshness.daysSinceRoast !== null && view.status !== 'finished'}
-      <span>· {t('bags.daysSinceRoast', { days: view.freshness.daysSinceRoast })}</span>
-    {/if}
-    {#if view.cupsLeft !== null && view.status !== 'finished'}
-      <span>· {t('bags.cupsLeft', { count: view.cupsLeft })}</span>
+      <span>{t('bags.daysSinceRoast', { days: view.freshness.daysSinceRoast })}</span>
     {/if}
   </div>
 </a>
@@ -42,6 +38,7 @@
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
   }
 </style>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { addBag, loadCatalog } from './helpers';
+import { addBag, loadCatalog, openFromLibrary } from './helpers';
 
 const HEADER = 'id,roaster,roaster_city,name,origin_countries,region,process,varieties,roast_level,roast_for,tasting_notes,weight_g,price_eur,url,available,updated_at';
 
@@ -62,41 +62,42 @@ test('choosing no region in the welcome flow loads no catalog', async ({ page })
   await expect(page.getByText('Not in the catalog?')).toBeVisible();
   await expect(page.getByTestId('catalog-picker')).toHaveCount(0);
   await page.getByRole('button', { name: 'Next' }).click();
-  await page.getByRole('button', { name: 'Next' }).click();
-  await page.getByRole('button', { name: 'Not now' }).click();
-  await expect(page).toHaveURL(/#\/log$/);
+  await page.getByRole('button', { name: 'Start rating' }).click();
+  await expect(page).toHaveURL(/#\/library$/);
+  await expect(page.getByTestId('library-no-catalog')).toBeVisible();
   await page.goto('./#/settings');
   await expect(page.getByLabel('Use the Munich catalog')).not.toBeChecked();
   await expect(page.getByTestId('catalog-info')).toContainText('No catalog loaded yet');
   await expect(page.getByRole('button', { name: 'Reload Munich catalog' })).toBeDisabled();
 });
 
-test('Add product: search the catalog (also by localised origin), pick and prefill (F4)', async ({ page }) => {
-  await page.goto('./#/products/new');
-  await expect(page.getByTestId('catalog-picker')).toHaveCount(0); // no catalog, manual entry only
+test('Library: search the catalog (also by localised origin), sold-out lots last (F4)', async ({ page }) => {
   await loadCatalog(page);
-  await page.goto('./#/products/new');
-  const search = page.getByLabel('Find in catalog');
+  await page.goto('./#/library');
+  const search = page.getByTestId('library-search');
   await search.fill('zzzz');
-  await expect(page.getByText('Nothing found')).toBeVisible();
+  await expect(page.getByTestId('library-empty')).toBeVisible();
+  await expect(page.getByTestId('add-missing')).toContainText('Add “zzzz”');
+  await search.fill('vits äthiopien');
+  const items = page.getByTestId('library-item');
+  await expect(items.first()).toContainText('Vits der Kaffee');
+  await expect(items.first()).not.toContainText('Sold out');
+  await expect(items.last()).toContainText('Sold out');
   await search.fill('vits ethiopia bonga');
-  await page.getByTestId('catalog-result').first().click();
-  await expect(page.getByTestId('catalog-picked')).toContainText('Vits der Kaffee – Äthiopien Bonga Forest');
-  await expect(page.getByLabel('Roaster')).toHaveValue('Vits der Kaffee');
-  await expect(page.getByLabel('Country')).toHaveValue('Ethiopia');
-  await expect(page.getByRole('radio', { name: 'Dark' })).toHaveAttribute('aria-checked', 'true');
-  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(items.first()).toContainText('Äthiopien Bonga Forest');
+  await items.first().click();
   await expect(page.getByRole('heading', { name: 'Äthiopien Bonga Forest' })).toBeVisible();
+  await expect(page.getByText('Vits der Kaffee', { exact: true })).toBeVisible();
+  // back to the same search
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page.getByTestId('library-search')).toHaveValue('vits ethiopia bonga');
 });
 
-test('Add bag from the catalog: prefill, product created once and reused; sold-out lots last (F4)', async ({ page }) => {
+test('Add bag from the catalog: prefill, product created once and reused (F4)', async ({ page }) => {
   await loadCatalog(page);
   await page.goto('./#/bags/new');
   const search = page.getByLabel('Find in catalog');
-  await search.fill('vits äthiopien');
   const results = page.getByTestId('catalog-result');
-  await expect(results.first()).not.toContainText('Sold out');
-  await expect(results.last()).toContainText('Sold out');
   await search.fill('bonga forest');
   await results.first().click();
   await expect(page.getByLabel('Weight (g)')).toHaveValue('250');
@@ -112,8 +113,9 @@ test('Add bag from the catalog: prefill, product created once and reused; sold-o
   await page.getByLabel('Label').fill('Bag #2');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('heading', { name: 'Äthiopien Bonga Forest · Bag #2' })).toBeVisible();
-  await page.goto('./#/products');
-  await expect(page.getByTestId('product-card')).toHaveCount(1);
+  // one coffee with both bags
+  await openFromLibrary(page, 'bonga forest', 'Äthiopien Bonga Forest');
+  await expect(page.getByTestId('bag-card')).toHaveCount(2);
 });
 
 test.describe('catalog update on start (E3)', () => {
@@ -123,7 +125,7 @@ test.describe('catalog update on start (E3)', () => {
   test('a newer published catalog is imported on start and announced', async ({ page }) => {
     await page.goto('./#/welcome');
     await page.getByRole('button', { name: 'Skip' }).click();
-    await expect(page).toHaveURL(/#\/log$/);
+    await expect(page).toHaveURL(/#\/library$/);
     await loadCatalog(page);
 
     const original = await (await page.request.get('./catalog/munich.csv')).text();

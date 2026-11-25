@@ -25,8 +25,12 @@ Owner tested the live M1 build on a phone. These take priority over the mileston
 - [x] F5. **Favourites without a bag** (owner, 2026-10-24): on install the owner already has favourite coffees and wants to add them without buying and rating bags; they must count for recommendations.
   - note: `Product.favourite` (zod default `false`, no Dexie/bundle migration needed); `ratedProducts` gives an unrated favourite `p = FAVOURITE_P` (0.6, core `recommend.ts`), so it shapes the profile, anchors "similar to …" and counts towards the cold-start threshold; new welcome step "Coffees you already love?" (catalog picker, `form={false}`); Products → *Add favourite* (`#/products/new?favourite=1`), favourite checkbox in the product form, ♥ toggle on the product page, ♥ marker in the list; Add bag reuses the favourite's product by `catalogId`. Uses ♥ glyphs, not `Icon` (the Discover WIP adds a `heart` icon — switch once that's committed)
 
+- [x] F6. **Per-cup logging removed; the app is about rating coffees from the library** (owner, 2026-11-25). The per-cup feature is kept on branch **`cup-logging`** (= develop at 1754d7b).
+  - note: `Product.rating` (`CoffeeRating`: stars 0.5–5, flavour tags, note, `ratedAt`) — one rating per coffee; `rateCoffee({productId} | {product}, rating | null)` creates the coffee first when needed; `listLibrary`/`getCoffee` join catalog rows with your products (own coffees not in the catalog are listed too); `adoptCupRatings` turns old cup ratings into coffee ratings once (`settings.cupRatingsAdoptedAt`; star mean, else score → stars). Removed: Log/presets/brew/café/venues/history/reminders UI, API and core modules (presets, reminders, ics, context); Rating/Venue schemas and Dexie tables stay so old data and backups import. Recommender: p from stars, preferred roast from owned gear. Stats rebuilt on coffee ratings (top, distribution, by roaster/origin/process/roast, liked flavours). Bags kept (no cup counts). Home = `#/library`; `#/library/<catalogId>` and `#/products/<id>` open the coffee page.
+  - iOS (owner's gist on home-screen PWAs): manifest `start_url` is the bare base (no `?source=`), status-bar backdrop strip, `overscroll-behavior: none` on html+body, 16 px inputs on iOS, no long-press callouts on controls, sticky search below the safe area, welcome iOS steps mention "Open as Web App". Reinstall tip: delete the icon, open the bare `…/CuppaScore/` URL in Safari, then Add to Home Screen.
+
 ## Next up
-- Owner feedback F1–F5 done, M4 complete. Next: M5 task 35 (context-specific recommendations, D4).
+- F6 done. Next: M5 task 38 (final polish). Tasks 35–37 were about cup logging/reminders/quiz and need re-scoping for the library flow.
 
 ## M1 — MVP
 - [x] 1. Monorepo scaffold: pnpm workspace, TS strict base config, empty packages (core, services, api, storage-dexie, catalog-static, contract-tests), Vite + Svelte 5 PWA shell with hash routing, root scripts (`check`, `test`, `build`, `test:e2e`, `catalog:build`), ESLint, dependency-cruiser layer rules, i18n key check stub, Playwright smoke test, `BASE_PATH` support
@@ -109,8 +113,8 @@ _**M3 complete.**_
   - note: `#/discover` (`DiscoverPage` + `RecoCard`, why-text in `lib/reco.ts` from `FEATURE_DIMS` keys → `dim.*` i18n; sensory dims read "similar acidity" because shared dims can be low×low); tabs For you / Wishlist (wishlist lists every saved coffee, also sold-out/bought ones without a match %); filters use/roaster/€ per kg/decaf; "Not for me" + Undo (also restores the wishlist), "Show hidden coffees again"; "Bought it" → `#/bags/new?catalog=<id>` prefills the bag; map link = Google Maps search (no key). `e2e/discover.spec.ts` (incl. axe on loaded cards); `#/discover` in a11y + text-fit sweeps (a11y budget 120 s per theme). Env: a stale `vite preview` on :4173 is reused by Playwright — if every e2e test times out on its first heading, check `ss -ltnp | grep 4173` and kill it by pid; a build while a preview server runs leaves a half-written dist (index.html → missing JS). Also fixed CI: flavour lexicon learned German compounds (coverage 167/185) after the newer CSV pushed it over 15 % unmapped. **M4 complete.**
 
 ## M5 — Polish
-- [ ] 35. Context-specific recommendations (D4) in core + UI
-- [ ] 36. Reminder polish: pause until, quiet hours UI, one-time later prompt, monthly export reminder, optional badge
+- [ ] 35. ~~Context-specific recommendations (D4)~~ — no cup context any more (F6)
+- [ ] 36. ~~Reminder polish~~ — reminders removed with the cup log (F6); a monthly export reminder may come back
 - [ ] 37. Onboarding taste quiz (cold start, §7.4)
 - [ ] 38. Final polish: Lighthouse config, pseudo-locale overflow pass, a11y
 

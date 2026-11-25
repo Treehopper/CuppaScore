@@ -1,5 +1,4 @@
 import {
-  aggregate,
   catalogProductFeatures,
   exploreDims,
   FAVOURITE_P,
@@ -9,15 +8,13 @@ import {
   pricePerKg,
   recommend,
   seededRng,
+  starsToP,
   tasteProfile,
   userProductFeatures,
-  wishShift,
-  type AggregateOptions,
   type BrewMethod,
   type CatalogProduct,
   type Explanation,
   type Product,
-  type Rating,
   type RatedProduct,
 } from '@cuplog/core';
 
@@ -44,7 +41,7 @@ export interface RecommendationView {
 
 export interface RecommendationsView {
   items: RecommendationView[];
-  /** products with a score or favourites that shaped the profile; < 5 means "cold start" (README §7.4) */
+  /** rated coffees and favourites that shaped the profile; < 5 means "cold start" (README §7.4) */
   ratedProducts: number;
   coldStart: boolean;
 }
@@ -52,12 +49,11 @@ export interface RecommendationsView {
 const ESPRESSO: readonly BrewMethod[] = ['espressoMachine', 'flairNeo', 'moka', 'beanToCup'];
 const FILTER: readonly BrewMethod[] = ['v60', 'chemex', 'kalita', 'frenchPress', 'filterMachine', 'coldBrew'];
 
-/** Espresso and/or filter, from the methods behind ≥ 30 % of your home cups (AeroPress counts for neither). */
-export function preferredRoastFor(ratings: readonly Rating[]): ('espresso' | 'filter')[] {
-  const home = ratings.filter((r) => r.brew);
-  if (!home.length) return [];
-  const share = (ms: readonly BrewMethod[]) => home.filter((r) => ms.includes(r.brew!.method)).length / home.length;
-  return [...(share(ESPRESSO) >= 0.3 ? (['espresso'] as const) : []), ...(share(FILTER) >= 0.3 ? (['filter'] as const) : [])];
+/** Espresso and/or filter, from the brewing gear you own (AeroPress counts for neither); all gear = no preference. */
+export function preferredRoastFor(owned: readonly BrewMethod[]): ('espresso' | 'filter')[] {
+  const e = owned.some((m) => ESPRESSO.includes(m));
+  const f = owned.some((m) => FILTER.includes(m));
+  return e && f ? [] : [...(e ? (['espresso'] as const) : []), ...(f ? (['filter'] as const) : [])];
 }
 
 /** 75th percentile of what you paid per kg (bags with price and weight), null without any. */
@@ -75,45 +71,40 @@ function daySeed(nowMs: number): number {
 
 export interface RecoInputs {
   products: readonly Product[];
-  ratings: readonly Rating[];
   bags: readonly { priceEur: number | null; weightG: number | null }[];
   catalog: readonly CatalogProduct[];
   wishlist: readonly string[];
   dismissed: readonly string[];
-  agg: AggregateOptions;
+  ownedMethods: readonly BrewMethod[];
+  nowMs: number;
 }
 
-/** Your products as recommender inputs: vector + current combined preference (a favourite without cups counts as liked). */
-export function ratedProducts(i: Pick<RecoInputs, 'products' | 'ratings' | 'catalog' | 'agg'>): RatedProduct[] {
+/** Your coffee's preference −1 … +1 from its stars (3 ★ → 0, 5 ★ → +1); an unrated favourite counts as liked. */
+export const coffeeP = (p: Pick<Product, 'rating' | 'favourite'>): number | null =>
+  p.rating ? starsToP(p.rating.stars, null) : p.favourite ? FAVOURITE_P : null;
+
+/** Your products as recommender inputs: vector + preference. */
+export function ratedProducts(i: Pick<RecoInputs, 'products' | 'catalog'>): RatedProduct[] {
   const catalog = new Map(i.catalog.map((c) => [c.id, c]));
   return i.products
     .filter((p) => !p.deletedAt)
     .map((p) => {
-      const rs = i.ratings.filter((r) => r.productId === p.id);
-      const sum = rs.length ? aggregate(rs, i.agg) : null;
       const vector = featureVector(
         userProductFeatures(p, {
           catalog: p.catalogId ? catalog.get(p.catalogId) : undefined,
-          flavourTags: rs.flatMap((r) => r.flavourTags ?? []),
-          profile: sum?.profile ?? null,
-          advancedCount: sum?.byLevel.advanced ?? 0,
+          flavourTags: p.rating?.flavourTags ?? [],
+          profile: null,
+          advancedCount: 0,
         }),
       );
-      return { productId: p.id, catalogId: p.catalogId, vector, p: sum?.currentScore ?? (p.favourite ? FAVOURITE_P : null), dims: exploreDims(vector) };
+      return { productId: p.id, catalogId: p.catalogId, vector, p: coffeeP(p), dims: exploreDims(vector) };
     });
 }
 
 export function buildRecommendations(i: RecoInputs, q: RecoQuery = {}): RecommendationsView {
   const mine = ratedProducts(i);
   const rated = mine.filter((m) => m.p !== null);
-  // "recent" wishes: the last 90 days of detailed cups (README §7.2)
-  const since = i.agg.nowMs - 90 * 86_400_000;
-  const recent = i.ratings.filter((r) => r.wish && Date.parse(r.ratedAt) >= since);
-  const wishes = recent.length ? aggregate(recent, { ...i.agg, includeOutliers: true }).wishes : {};
-  const profile = tasteProfile(
-    rated.map((m) => ({ vector: m.vector, p: m.p! })),
-    wishShift(wishes),
-  );
+  const profile = tasteProfile(rated.map((m) => ({ vector: m.vector, p: m.p! })));
 
   const likedDecaf = i.products.some((p) => p.decaf);
   const candidates = i.catalog
@@ -127,10 +118,10 @@ export function buildRecommendations(i: RecoInputs, q: RecoQuery = {}): Recommen
     candidates,
     mine,
     profile,
-    preferredRoastFor: q.roastFor ? [q.roastFor] : preferredRoastFor(i.ratings),
+    preferredRoastFor: q.roastFor ? [q.roastFor] : preferredRoastFor(i.ownedMethods),
     usualPricePerKg: usualPricePerKg(i.bags),
     dismissed: new Set(i.dismissed),
-    rng: seededRng(daySeed(i.agg.nowMs)),
+    rng: seededRng(daySeed(i.nowMs)),
     limit: q.limit ?? 20,
   });
   const byId = new Map(candidates.map((c) => [c.product.id, c.product]));

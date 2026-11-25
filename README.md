@@ -1,5 +1,7 @@
 # ☕ CupLog — Personal Coffee Rating PWA (Munich edition)
 
+> **Scope change (2026-11, owner feedback F6):** per-cup logging (Quick Log, presets, brew details, café mode, venues, cup history, reminders, context model) was removed from `develop`; it lives on the `cup-logging` branch. The app now rates **coffees**: you browse the coffee library (the region catalog plus coffees you add yourself), open a coffee and give it **one rating** (0.5–5 stars, optional flavour tags and a note). Bags, Discover and Stats remain; recommendations and stats use the coffee ratings. Sections below that describe cup logging (§3 Epic B/C, §4.3–4.5, §5.3–5.5, §9.2, §12) apply to that branch only.
+
 CupLog is an offline-first Progressive Web App for logging and rating every cup of coffee you drink. You rate cups against the **exact product and the individual bag** they came from, including how they were brewed, when, and what you ate with them. Over time the app builds a robust taste profile that is resistant to outliers and taste drift. A **pre-computed JSON catalog of coffees available in Munich** lets it recommend beans similar to the ones you liked.
 
 ---
