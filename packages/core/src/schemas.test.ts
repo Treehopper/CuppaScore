@@ -88,6 +88,6 @@ describe('schemas', () => {
     const s = defaultSettings();
     expect(s.halfLifeDays).toBe(60);
     expect(s.confidence).toEqual({ swipe: 0.5, stars: 1, advanced: 1.2 });
-    expect(s.ownedMethods).toContain('flairNeo');
+    expect(s.ownedMethods).toEqual([]);
   });
 });

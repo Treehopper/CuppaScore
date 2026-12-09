@@ -27,7 +27,7 @@
 
   // gear: espresso and/or filter gear steers recommendations
   let owned = $state<BrewMethod[] | null>(null);
-  const ownedNow = $derived(owned ?? settings.data?.ownedMethods ?? [...BREW_METHODS]);
+  const ownedNow = $derived(owned ?? settings.data?.ownedMethods ?? []);
 
   function toggleMethod(m: BrewMethod, on: boolean): void {
     const next = on ? [...ownedNow, m] : ownedNow.filter((x) => x !== m);

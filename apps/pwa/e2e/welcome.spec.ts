@@ -37,7 +37,7 @@ test('welcome flow: theme preview, region catalog, favourites, gear; shown only 
   await page.getByRole('button', { name: 'Next' }).click();
 
   await expect(page.getByRole('heading', { name: 'Your brewing gear' })).toBeVisible();
-  await page.getByLabel('V60').uncheck();
+  await page.getByLabel('V60').check();
   await page.getByRole('button', { name: 'Start rating' }).click();
 
   await expect(page).toHaveURL(/#\/$/);
@@ -48,11 +48,12 @@ test('welcome flow: theme preview, region catalog, favourites, gear; shown only 
 
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByTestId('catalog-info')).toContainText(/Munich: \d{3} coffees/);
-  await expect(page.getByLabel('V60')).not.toBeChecked();
+  await expect(page.getByLabel('V60')).toBeChecked();
+  await expect(page.getByLabel('Espresso machine')).not.toBeChecked();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all (JSON)' }).click()]);
   const bundle = JSON.parse(await readFile(await dl.path(), 'utf8'));
   expect(bundle.settings.onboardingCompletedAt).toBeTruthy();
-  expect(bundle.settings.ownedMethods).not.toContain('v60');
+  expect(bundle.settings.ownedMethods).toEqual(['v60']);
 
   await page.goto('./');
   await expect(page.getByRole('navigation')).toBeVisible();

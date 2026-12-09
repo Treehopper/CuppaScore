@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BREW_METHODS, BrewMethod, OutlierMethod } from './enums';
+import { BrewMethod, OutlierMethod } from './enums';
 import { IsoDateTime } from './record';
 import { DEFAULT_TIME_ZONE } from './time';
 import { CATALOG_REGIONS } from './vocab';
@@ -17,7 +17,7 @@ export const DEFAULT_CONFIDENCE: ConfidenceWeights = { swipe: 0.5, stars: 1.0, a
 export const DomainSettings = z.object({
   halfLifeDays: z.number().min(1).max(3650).default(60),
   outlierMethod: OutlierMethod.default('mad'),
-  ownedMethods: z.array(BrewMethod).default([...BREW_METHODS]),
+  ownedMethods: z.array(BrewMethod).default([]),
   confidence: ConfidenceWeights.default(DEFAULT_CONFIDENCE),
   timeZone: z.string().min(1).max(64).default(DEFAULT_TIME_ZONE),
   wishlist: z.array(z.string().max(200)).default([]),
