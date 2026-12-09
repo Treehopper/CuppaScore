@@ -15,6 +15,7 @@ import type {
   BagPatch,
   BagQuery,
   BagView,
+  BrandGroup,
   CatalogImportReport,
   CatalogInfo,
   CoffeeTarget,
@@ -26,12 +27,15 @@ import type {
   LibraryItem,
   LibraryQuery,
   LibraryView,
+  MyCoffeesQuery,
+  MyCoffeesView,
   ProductPatch,
   ProductView,
   RateCoffeeInput,
   RecommendationsView,
   RecommendationView,
   RecoQuery,
+  Verdict,
 } from '@cuplog/services';
 
 // DTOs are the plain-JSON domain records and views (validated by zod schemas in core/services).
@@ -50,6 +54,7 @@ export type {
   BagPatch,
   BagQuery,
   BagView,
+  BrandGroup,
   CoffeeTarget,
   GroupStars,
   ImportMode,
@@ -59,9 +64,12 @@ export type {
   LibraryItem,
   LibraryQuery,
   LibraryView,
+  MyCoffeesQuery,
+  MyCoffeesView,
   ProductPatch,
   ProductView,
   RateCoffeeInput,
+  Verdict,
 };
 
 export type Topic = 'bags' | 'products' | 'settings' | 'catalog';
@@ -90,6 +98,8 @@ export interface CupLogApi {
   /** The coffee library: catalog coffees and your own, with your ratings. */
   listLibrary(q?: LibraryQuery): Promise<LibraryView>;
   getCoffee(q: { productId: string } | { catalogId: string }): Promise<LibraryItem>;
+  /** Home: your coffees to buy / okay / avoid, grouped by brand. */
+  listMyCoffees(q?: MyCoffeesQuery): Promise<MyCoffeesView>;
   getBag(id: string): Promise<BagView>;
   listBags(q?: BagQuery): Promise<BagView[]>;
   /** Stats screen: your ratings by roaster, origin, process, roast; liked flavours. */
@@ -156,6 +166,7 @@ export const API_METHODS: readonly ApiMethod[] = [
   'listProducts',
   'listLibrary',
   'getCoffee',
+  'listMyCoffees',
   'getBag',
   'listBags',
   'getInsights',

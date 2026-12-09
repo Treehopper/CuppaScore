@@ -4,9 +4,8 @@
   import Icon, { type IconName } from './Icon.svelte';
 
   const ITEMS: { path: string; key: string; icon: IconName; match: string[] }[] = [
-    { path: '/library', key: 'nav.library', icon: 'library', match: ['', 'library', 'products'] },
-    { path: '/bags', key: 'nav.bags', icon: 'bag', match: ['bags'] },
-    { path: '/stats', key: 'nav.stats', icon: 'chart', match: ['stats'] },
+    { path: '/', key: 'nav.home', icon: 'heart', match: ['', 'products'] },
+    { path: '/library', key: 'nav.library', icon: 'library', match: ['library'] },
     { path: '/discover', key: 'nav.discover', icon: 'compass', match: ['discover'] },
     { path: '/settings', key: 'nav.settings', icon: 'gear', match: ['settings', 'about'] },
   ];
@@ -29,7 +28,7 @@
     inset: auto 0 0 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     background: var(--surface);
     border-top: 1px solid var(--border);
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);

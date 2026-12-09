@@ -5,8 +5,8 @@
   import { cameraSupported, createDetector, type Detector } from '../lib/barcode';
   import Icon from './Icon.svelte';
 
-  /** "Scan barcode" button + camera dialog (A2). Calls `onresult` with a validated GTIN. */
-  let { onresult }: { onresult: (gtin: string) => void } = $props();
+  /** "Scan barcode" button + camera dialog (A2). Calls `onresult` with a validated GTIN. `compact`: icon only. */
+  let { onresult, compact = false }: { onresult: (gtin: string) => void; compact?: boolean } = $props();
 
   let dialog = $state<HTMLDialogElement>();
   let video = $state<HTMLVideoElement>();
@@ -70,9 +70,13 @@
 </script>
 
 {#if cameraSupported()}
-  <button type="button" class="scan" onclick={open} data-testid="scan-barcode">
-    <Icon name="barcode" />{t('barcode.scan')}
-  </button>
+  {#if compact}
+    <button type="button" class="icon-btn" onclick={open} aria-label={t('barcode.scan')} data-testid="scan-barcode"><Icon name="barcode" /></button>
+  {:else}
+    <button type="button" class="scan" onclick={open} data-testid="scan-barcode">
+      <Icon name="barcode" />{t('barcode.scan')}
+    </button>
+  {/if}
   <dialog bind:this={dialog} class="scanner" aria-labelledby="scan-title" onclose={stop}>
     <div class="stack">
       <div class="head">

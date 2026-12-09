@@ -2,6 +2,7 @@ import { CATALOG_CSV_COLUMNS } from '@cuplog/core';
 import { makeRating } from '@cuplog/core/testing';
 import { describe, expect, it } from 'vitest';
 import { isDomainError } from './errors';
+import { verdictOf } from './library';
 import { makeTestService } from './testing';
 
 async function setup() {
@@ -132,6 +133,39 @@ describe('library', () => {
     expect(await svc.getCoffee({ catalogId: 'vits-guji' })).toMatchObject({ catalog: { id: 'vits-guji' }, product: null });
     expect(await svc.getCoffee({ productId: kenya.id })).toMatchObject({ catalog: { id: 'vits-kenya' } });
     await expectCode(svc.getCoffee({ catalogId: 'nope' }), 'NOT_FOUND');
+  });
+
+  it('my coffees: buy / okay / avoid by brand, brands A–Z, unrated favourites to buy', async () => {
+    const { svc, product } = await setup(); // own coffee, not in the catalog
+    await svc.importCatalogCsv(CSV);
+    await svc.rateCoffee({ product: { roaster: 'Vits der Kaffee', name: 'Kenia Nyeri', catalogId: 'vits-kenya' } }, { stars: 4 });
+    await svc.rateCoffee({ product: { roaster: 'Vits der Kaffee', name: 'Guji', catalogId: 'vits-guji' } }, { stars: 1.5 });
+    await svc.rateCoffee({ product: { roaster: 'Wildkaffee', name: 'Brasil Cerrado', catalogId: 'wild-brasil' } }, { stars: 3 });
+    await svc.addProduct({ roaster: 'dallmayr ', name: 'Prodomo', favourite: true });
+    await svc.addProduct({ roaster: 'Tchibo', name: 'Feine Milde' }); // unrated: not listed
+    await svc.rateCoffee({ productId: product.id }, { stars: 2.5 });
+
+    const v = await svc.listMyCoffees();
+    const names = (gs: { brand: string; items: { catalog: { name: string } | null; product: { name: string } | null }[] }[]) =>
+      gs.map((g) => [g.brand, g.items.map((i) => i.catalog?.name ?? i.product!.name)]);
+    expect(names(v.buy)).toEqual([
+      ['dallmayr', ['Prodomo']],
+      ['Vits der Kaffee', ['Kenia Nyeri']],
+    ]);
+    expect(names(v.okay)).toEqual([['Wildkaffee', ['Brasil Cerrado']]]);
+    // your own coffee and a catalog coffee of the same brand share a group, worst first
+    expect(names(v.avoid)).toEqual([['Vits der Kaffee', ['Guji', 'Ethiopia Guji Natural']]]);
+    expect(v.total).toBe(5);
+    expect((await svc.listMyCoffees({ text: 'kenia' })).buy.flatMap((g) => g.items)).toHaveLength(1);
+    expect((await svc.listMyCoffees({ text: 'kenia' })).total).toBe(1);
+  });
+
+  it('verdictOf: thresholds and favourites', () => {
+    expect(verdictOf(null)).toBeNull();
+    expect(verdictOf({ rating: null, favourite: false })).toBeNull();
+    expect(verdictOf({ rating: null, favourite: true })).toBe('buy');
+    const r = (stars: number) => ({ rating: { stars, flavourTags: [], note: '', ratedAt: '2026-10-16T08:00:00+02:00' }, favourite: true });
+    expect([5, 3.5, 3, 2.5, 0.5].map((s) => verdictOf(r(s)))).toEqual(['buy', 'buy', 'okay', 'avoid', 'avoid']);
   });
 });
 

@@ -26,12 +26,10 @@
     "days": "{count, plural, one {# giorno} other {# giorni}}"
   },
   "nav": {
-    "log": "Registra",
-    "bags": "Sacchetti",
-    "stats": "Statistiche",
     "discover": "Scopri",
     "settings": "Impostazioni",
-    "library": "Libreria"
+    "library": "Libreria",
+    "home": "I miei caffè"
   },
   "pwa": {
     "newVersion": "Nuova versione disponibile"
@@ -99,21 +97,6 @@
     "2": "Media",
     "3": "Scura"
   },
-  "form": {
-    "beans": "Chicchi",
-    "ground": "Macinato",
-    "capsules": "Capsule",
-    "pods": "Cialde"
-  },
-  "bagStatus": {
-    "unopened": "Chiuso",
-    "open": "Aperto",
-    "finished": "Finito"
-  },
-  "warning": {
-    "pastExpiry": "Scaduto",
-    "staleRoast": "Tostato {days, plural, one {# giorno} other {# giorni}} fa"
-  },
   "error": {
     "NOT_FOUND": "Questo elemento non esiste più.",
     "VALIDATION": "Controlla i campi evidenziati.",
@@ -141,42 +124,14 @@
   "page": {
     "notFound": "Pagina non trovata"
   },
-  "bags": {
-    "title": "Sacchetti",
-    "add": "Aggiungi sacchetto",
-    "empty": "Ancora nessun sacchetto. Aggiungi il caffè che stai bevendo.",
-    "daysSinceRoast": "{days, plural, one {# giorno} other {# giorni}} dalla tostatura",
-    "expiresIn": "Scade tra {days, plural, one {# giorno} other {# giorni}}",
-    "openToday": "Aperto oggi",
-    "finish": "Segna come finito",
-    "reopen": "Riapri",
-    "editTitle": "Modifica sacchetto",
-    "unnamed": "Sacchetto"
-  },
-  "bag": {
-    "product": "Prodotto",
-    "newProduct": "Nuovo prodotto…",
-    "label": "Etichetta",
-    "labelHint": "es. Sacchetto n. 3",
-    "weightG": "Peso (g)",
-    "priceEur": "Prezzo (€)",
-    "shop": "Negozio",
-    "purchasedAt": "Acquistato",
-    "roastDate": "Data di tostatura",
-    "expiryDate": "Da consumarsi entro",
-    "openedAt": "Aperto",
-    "finishedAt": "Finito",
-    "form": "Formato",
-    "storage": "Conservazione",
-    "notes": "Note"
-  },
   "products": {
     "add": "Aggiungi caffè",
     "editTitle": "Modifica caffè",
-    "addHint": "Per un caffè che non è in libreria. Bastano torrefazione e nome."
+    "addHint": "Per un caffè che non è nella libreria. Bastano marca e nome.",
+    "details": "Altri dettagli: origine, tostatura, etichetta"
   },
   "product": {
-    "roaster": "Torrefazione",
+    "roaster": "Marca",
     "name": "Nome",
     "country": "Paese",
     "region": "Regione",
@@ -224,7 +179,7 @@
   "welcome": {
     "step": "Passo {n} di {total}",
     "hello": "Benvenuto in CupLog",
-    "helloText": "Valuta i caffè che bevi direttamente dalla libreria e scopri cosa ti piace davvero. Scegli prima lingua e aspetto.",
+    "helloText": "Valuta i caffè che compri e vedi al supermercato a colpo d'occhio cosa ricomprare e cosa lasciare sullo scaffale. Scegli prima lingua e aspetto.",
     "install": "Metti CupLog nella schermata Home",
     "installWhy": "L'app installata si apre con un tocco a schermo intero e conserva i dati in modo più affidabile.",
     "ios1": "Tocca Condividi nella barra di Safari",
@@ -246,26 +201,6 @@
     "iosWebApp": "Lascia attivo “Apri come app web”, poi tocca Aggiungi",
     "gearHint": "L'attrezzatura per espresso o filtro orienta i consigli verso caffè tostati per essa.",
     "start": "Inizia"
-  },
-  "chart": {
-    "table": "Mostra come tabella"
-  },
-  "insights": {
-    "empty": "Valuta qualche caffè e qui compariranno le tue statistiche.",
-    "distribution": "Come valuti",
-    "likedTags": "Aromi nei caffè con 4 ★ o più",
-    "toLibrary": "Apri la libreria",
-    "rated": "Caffè valutati",
-    "mean": "Media ★",
-    "favourites": "Preferiti",
-    "top": "I tuoi caffè migliori",
-    "starsCol": "Stelle",
-    "coffeesCol": "Caffè",
-    "byRoaster": "Per torrefazione",
-    "byOrigin": "Per origine",
-    "byProcess": "Per lavorazione",
-    "byRoast": "Per tostatura",
-    "groupValue": "{label}: in media {value} stelle, {count, plural, one {# caffè} other {# caffè}}"
   },
   "region": {
     "munich": "Monaco di Baviera",
@@ -366,7 +301,6 @@
     "noPrice": "Prezzo non indicato",
     "wish": "Salva",
     "wishlisted": "Salvato",
-    "addBag": "Comprato",
     "shop": "Negozio",
     "map": "Mappa",
     "dismiss": "Non fa per me",
@@ -382,7 +316,8 @@
       "coldStartShort": "Una scelta dal catalogo"
     },
     "restore": "Mostra di nuovo i caffè nascosti",
-    "restored": "I caffè nascosti sono tornati"
+    "restored": "I caffè nascosti sono tornati",
+    "rateIt": "Valuta"
   },
   "library": {
     "search": "Cerca caffè",
@@ -412,8 +347,7 @@
     "tapHint": "Tocca una stella; la metà sinistra dà mezza stella.",
     "pickStars": "Non ancora valutato",
     "starsValue": "{value} su 5 stelle",
-    "addDetails": "Aggiungi aromi e una nota",
-    "flavours": "Aromi che senti",
+    "addDetails": "Aggiungi una nota",
     "note": "Nota",
     "notePlaceholder": "Come lo prepari, cosa ti piace?",
     "save": "Salva valutazione",
@@ -423,7 +357,16 @@
     "updated": "Valutazione aggiornata",
     "cleared": "Valutazione rimossa"
   },
-  "coffee": {
-    "noBags": "Ancora nessun sacchetto di questo caffè. Aggiungine uno quando lo compri per seguire tostatura e freschezza."
+  "home": {
+    "title": "I miei caffè",
+    "search": "Cerca tra i miei caffè …",
+    "buy": "Da ricomprare",
+    "avoid": "Da lasciare sullo scaffale",
+    "okay": "Così così ({count})",
+    "empty": "Valuta i caffè che hai provato. Qui vedrai poi, per marca, cosa ricomprare e cosa lasciare sullo scaffale.",
+    "noMatch": "Nessuno dei tuoi caffè valutati corrisponde.",
+    "toLibrary": "Trova caffè da valutare",
+    "rateMore": "Valuta un altro caffè",
+    "rateMoreHint": "Cerca nella libreria o aggiungilo tu."
   }
 }

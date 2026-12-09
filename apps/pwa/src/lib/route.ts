@@ -1,4 +1,4 @@
-/** Minimal hash router: `#/log`, `#/bags/<id>` … (GitHub Pages has no server rewrites). */
+/** Minimal hash router: `#/library`, `#/products/<id>` … (GitHub Pages has no server rewrites). */
 
 export interface Route {
   /** Path without the leading `#`, always starting with `/`. */

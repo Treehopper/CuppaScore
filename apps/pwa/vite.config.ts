@@ -23,7 +23,7 @@ export default defineConfig({
         id: base,
         name: 'CupLog',
         short_name: 'CupLog',
-        description: 'Rate the coffees you drink, from a library of Munich roasters.',
+        description: 'Rate coffees and see at the shelf what to buy again and what to avoid.',
         // the bare base URL: a query or hash here (or left in Safari's address bar when adding the
         // icon) can make iOS install a plain bookmark that opens with Safari's controls
         start_url: base,

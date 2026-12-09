@@ -52,7 +52,10 @@ test('Discover: suggestions from a favourite, why-text, wishlist, dismiss + undo
   await page.getByLabel('Price').selectOption({ label: 'Any' });
   await page.getByRole('radio', { name: 'Any' }).click();
 
-  // "Bought it" opens Add bag prefilled from the catalog
-  await cards.first().getByRole('link', { name: 'Bought it' }).click();
-  await expect(page.getByTestId('catalog-picked')).toContainText(name);
+  // "Rate it" opens the coffee, and back returns to Discover
+  const picked = (await cards.first().locator('h3 .name').textContent())!;
+  await cards.first().getByRole('link', { name: 'Rate it' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: picked })).toBeVisible();
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page).toHaveURL(/#\/discover$/);
 });

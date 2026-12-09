@@ -16,7 +16,7 @@
 
   /**
    * `initial` → edit; otherwise a coffee that isn't in the library. `?name=` prefills the name (the
-   * library search), `?then=bag` returns to "Add bag" with the new coffee, `?favourite=1` starts as a favourite.
+   * library search), `?barcode=` a scanned pack nobody knew yet, `?favourite=1` starts as a favourite.
    */
   let { initial }: { initial?: ProductDto } = $props();
 
@@ -39,7 +39,7 @@
       decaf: p?.decaf ?? false,
       favourite: p?.favourite ?? router.current.query.favourite === '1',
       labelNotes: p?.labelNotes?.join(', ') ?? '',
-      // a scan in "Add bag" that found nothing arrives as ?barcode=
+      // a scan on Home that found nothing arrives as ?barcode=
       barcode: p?.barcode ?? router.current.query.barcode ?? '',
     };
   }
@@ -50,6 +50,24 @@
   /** a new coffee can be rated right away */
   let stars = $state<number | null>(null);
   let saving = $state(false);
+  /** origin, roast and label details: open when editing a coffee that has some */
+  const hasDetails = untrack(
+    () =>
+      !!initial &&
+      !!(
+        form.country ||
+        form.region ||
+        form.farm ||
+        form.altitude ||
+        form.process ||
+        form.varietals ||
+        form.roastLevel ||
+        form.roastFor.length ||
+        form.labelNotes ||
+        form.isBlend ||
+        form.decaf
+      ),
+  );
 
   async function submit(e: SubmitEvent): Promise<void> {
     e.preventDefault();
@@ -86,8 +104,7 @@
       } else {
         const p = stars === null ? await api().addProduct(cmd) : await api().rateCoffee({ product: cmd }, { stars });
         if (stars !== null) void storagePersistence.ensure();
-        if (router.current.query.then === 'bag') router.go(`/bags/new?product=${p.id}`, { replace: true });
-        else router.go(`/products/${p.id}`, { replace: true });
+        router.go(`/products/${p.id}`, { replace: true });
       }
     } catch (err) {
       showError(err);
@@ -101,13 +118,32 @@
   }
 </script>
 
-<PageHeader title={id ? t('products.editTitle') : t('products.add')} back={id ? `/products/${id}` : router.current.query.then === 'bag' ? '/bags' : '/library'} />
+<PageHeader title={id ? t('products.editTitle') : t('products.add')} back={id ? `/products/${id}` : '/'} />
 
 <form class="stack" onsubmit={submit}>
   {#if !id}<p class="small muted">{t('products.addHint')}</p>{/if}
   <div class="card">
     <label class="field"><span>{t('product.roaster')}</span><input required bind:value={form.roaster} autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label>
     <label class="field"><span>{t('product.name')}</span><input required bind:value={form.name} autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label>
+    <div class="barcode">
+      <label class="field">
+        <span>{t('barcode.label')}</span>
+        <input bind:value={form.barcode} inputmode="numeric" autocomplete="off" data-testid="product-barcode" />
+      </label>
+      <BarcodeScanner onresult={(code) => (form.barcode = code)} />
+    </div>
+    {#if !id}
+      <div class="field">
+        <span>{t('rate.yourRating')}</span>
+        <StarInput bind:value={stars} label={t('rate.yourRating')} />
+      </div>
+    {/if}
+    <label class="check"><input type="checkbox" bind:checked={form.favourite} data-testid="product-favourite" />{t('product.favourite')}</label>
+    <p class="small muted">{t('product.favouriteHint')}</p>
+  </div>
+
+  <details class="card details" open={hasDetails}>
+    <summary>{t('products.details')}</summary>
     <div class="row">
       <label class="field"><span>{t('product.country')}</span><input bind:value={form.country} /></label>
       <label class="field"><span>{t('product.region')}</span><input bind:value={form.region} /></label>
@@ -119,9 +155,6 @@
         <input type="number" inputmode="numeric" min="0" max="5000" bind:value={form.altitude} />
       </label>
     </div>
-  </div>
-
-  <div class="card">
     <label class="field">
       <span>{t('product.process')}</span>
       <select bind:value={form.process}>
@@ -171,34 +204,23 @@
       <span>{t('product.labelNotes')} <span class="small">({t('product.listHint')})</span></span>
       <input bind:value={form.labelNotes} />
     </label>
-    <div class="barcode">
-      <label class="field">
-        <span>{t('barcode.label')}</span>
-        <input bind:value={form.barcode} inputmode="numeric" autocomplete="off" data-testid="product-barcode" />
-      </label>
-      <BarcodeScanner onresult={(code) => (form.barcode = code)} />
-    </div>
     <div class="row">
       <label class="check"><input type="checkbox" bind:checked={form.isBlend} />{t('product.isBlend')}</label>
       <label class="check"><input type="checkbox" bind:checked={form.decaf} />{t('product.decaf')}</label>
     </div>
-  </div>
-
-  <div class="card">
-    {#if !id}
-      <div class="field">
-        <span>{t('rate.yourRating')}</span>
-        <StarInput bind:value={stars} label={t('rate.yourRating')} />
-      </div>
-    {/if}
-    <label class="check"><input type="checkbox" bind:checked={form.favourite} data-testid="product-favourite" />{t('product.favourite')}</label>
-    <p class="small muted">{t('product.favouriteHint')}</p>
-  </div>
+  </details>
 
   <button class="btn-primary btn-block" type="submit" disabled={saving}>{t('common.save')}</button>
 </form>
 
 <style>
+  .details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .details[open] summary {
+    margin-bottom: var(--gap);
+  }
   .barcode {
     display: flex;
     flex-wrap: wrap;

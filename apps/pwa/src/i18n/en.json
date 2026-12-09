@@ -26,12 +26,10 @@
     "days": "{count, plural, one {# day} other {# days}}"
   },
   "nav": {
-    "log": "Log",
-    "bags": "Bags",
-    "stats": "Stats",
     "discover": "Discover",
     "settings": "Settings",
-    "library": "Library"
+    "library": "Library",
+    "home": "My coffees"
   },
   "pwa": {
     "newVersion": "New version available"
@@ -99,21 +97,6 @@
     "2": "Medium",
     "3": "Dark"
   },
-  "form": {
-    "beans": "Beans",
-    "ground": "Ground",
-    "capsules": "Capsules",
-    "pods": "Pods"
-  },
-  "bagStatus": {
-    "unopened": "Unopened",
-    "open": "Open",
-    "finished": "Finished"
-  },
-  "warning": {
-    "pastExpiry": "Past expiry",
-    "staleRoast": "Roasted {days, plural, one {# day} other {# days}} ago"
-  },
   "error": {
     "NOT_FOUND": "That item no longer exists.",
     "VALIDATION": "Please check the highlighted fields.",
@@ -141,42 +124,14 @@
   "page": {
     "notFound": "Page not found"
   },
-  "bags": {
-    "title": "Bags",
-    "add": "Add bag",
-    "empty": "No bags yet. Add the coffee you're drinking right now.",
-    "daysSinceRoast": "{days, plural, one {# day} other {# days}} after roast",
-    "expiresIn": "Expires in {days, plural, one {# day} other {# days}}",
-    "openToday": "Open today",
-    "finish": "Mark finished",
-    "reopen": "Reopen",
-    "editTitle": "Edit bag",
-    "unnamed": "Bag"
-  },
-  "bag": {
-    "product": "Product",
-    "newProduct": "New product…",
-    "label": "Label",
-    "labelHint": "e.g. Bag #3",
-    "weightG": "Weight (g)",
-    "priceEur": "Price (€)",
-    "shop": "Shop",
-    "purchasedAt": "Purchased",
-    "roastDate": "Roast date",
-    "expiryDate": "Best before",
-    "openedAt": "Opened",
-    "finishedAt": "Finished",
-    "form": "Form",
-    "storage": "Storage",
-    "notes": "Notes"
-  },
   "products": {
     "add": "Add coffee",
     "editTitle": "Edit coffee",
-    "addHint": "For a coffee that isn't in the library. Roaster and name are enough."
+    "addHint": "For a coffee that isn't in the library. Brand and name are enough.",
+    "details": "More details: origin, roast, label"
   },
   "product": {
-    "roaster": "Roaster",
+    "roaster": "Brand",
     "name": "Name",
     "country": "Country",
     "region": "Region",
@@ -224,7 +179,7 @@
   "welcome": {
     "step": "Step {n} of {total}",
     "hello": "Welcome to CupLog",
-    "helloText": "Rate the coffees you drink, right from the coffee library, and find out what you really like. Pick your language and look first.",
+    "helloText": "Rate the coffees you buy, and see at a glance in the supermarket what to buy again and what to leave on the shelf. Pick your language and look first.",
     "install": "Put CupLog on your home screen",
     "installWhy": "The installed app opens in one tap, full screen, and keeps your data more reliably.",
     "ios1": "Tap Share in Safari's toolbar",
@@ -246,26 +201,6 @@
     "iosWebApp": "Keep “Open as Web App” switched on, then tap Add",
     "gearHint": "Espresso or filter gear steers the recommendations towards coffees roasted for it.",
     "start": "Start rating"
-  },
-  "chart": {
-    "table": "Show as table"
-  },
-  "insights": {
-    "empty": "Rate a few coffees and your stats appear here.",
-    "distribution": "How you rate",
-    "likedTags": "Flavours in coffees you rated 4 ★ or more",
-    "toLibrary": "Open the library",
-    "rated": "Coffees rated",
-    "mean": "Average ★",
-    "favourites": "Favourites",
-    "top": "Your best coffees",
-    "starsCol": "Stars",
-    "coffeesCol": "Coffees",
-    "byRoaster": "By roaster",
-    "byOrigin": "By origin",
-    "byProcess": "By process",
-    "byRoast": "By roast",
-    "groupValue": "{label}: {value} stars on average, {count, plural, one {# coffee} other {# coffees}}"
   },
   "region": {
     "munich": "Munich",
@@ -366,7 +301,6 @@
     "noPrice": "No price listed",
     "wish": "Wishlist",
     "wishlisted": "On wishlist",
-    "addBag": "Bought it",
     "shop": "Shop",
     "map": "Map",
     "dismiss": "Not for me",
@@ -382,7 +316,8 @@
       "coldStartShort": "A pick from the catalog"
     },
     "restore": "Show hidden coffees again",
-    "restored": "Hidden coffees are back"
+    "restored": "Hidden coffees are back",
+    "rateIt": "Rate it"
   },
   "library": {
     "search": "Search coffees",
@@ -412,8 +347,7 @@
     "tapHint": "Tap a star; tap its left half for a half star.",
     "pickStars": "Not rated yet",
     "starsValue": "{value} of 5 stars",
-    "addDetails": "Add flavours and a note",
-    "flavours": "Flavours you taste",
+    "addDetails": "Add a note",
     "note": "Note",
     "notePlaceholder": "How do you brew it, what do you like about it?",
     "save": "Save rating",
@@ -423,7 +357,16 @@
     "updated": "Rating updated",
     "cleared": "Rating removed"
   },
-  "coffee": {
-    "noBags": "No bags of this coffee yet. Add one when you buy it to track roast date and freshness."
+  "home": {
+    "title": "My coffees",
+    "search": "Search my coffees …",
+    "buy": "Buy again",
+    "avoid": "Leave on the shelf",
+    "okay": "Okay ({count})",
+    "empty": "Rate the coffees you've tried. This page then shows what to buy again and what to leave on the shelf, by brand.",
+    "noMatch": "None of your rated coffees matches.",
+    "toLibrary": "Find coffees to rate",
+    "rateMore": "Rate another coffee",
+    "rateMoreHint": "Search the library or add one yourself."
   }
 }

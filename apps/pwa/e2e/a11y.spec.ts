@@ -1,17 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { addBag, loadCatalog } from './helpers';
+import { addCoffee, loadCatalog } from './helpers';
 
 const THEMES = ['crema', 'espresso', 'solarized-light', 'solarized-dark'] as const;
-const ROUTES = ['#/library', '#/bags', '#/bags/new', '#/products/new', '#/settings', '#/welcome', '#/stats', '#/discover'];
+const ROUTES = ['#/', '#/library', '#/products/new', '#/settings', '#/welcome', '#/discover'];
 
 async function seed(page: Page): Promise<void> {
   await loadCatalog(page);
-  await addBag(page, { roastDate: '2026-10-01' });
-  await page.locator('a[href^="#/products/"]').first().click();
-  await page.locator('[data-star="4"]').click();
-  await page.getByTestId('rating-save').click();
-  await expect(page.getByText('Rating saved')).toBeVisible();
+  await addCoffee(page, { stars: 4 });
+  await addCoffee(page, { roaster: 'Tchibo', name: 'Feine Milde', stars: 2 });
+  await addCoffee(page, { roaster: 'Tchibo', name: 'Barista', stars: 3 });
 }
 
 // the service worker's precache download only slows these scans down
@@ -45,12 +43,12 @@ for (const theme of THEMES) {
       await scan(page, `welcome card ${i + 2} (${theme})`);
     }
     // detail screens and expanded forms
-    await page.goto('./#/bags');
-    await page.getByTestId('bag-card').first().click();
-    await scan(page, `bag detail (${theme})`);
+    await page.goto('./#/');
+    await page.getByText(/^Okay/).click();
+    await scan(page, `home with okay coffees open (${theme})`);
     await page.goto('./#/library');
     await page.getByTestId('library-item').first().click();
-    await page.getByRole('button', { name: 'Add flavours and a note' }).click();
+    await page.getByRole('button', { name: 'Add a note' }).click();
     await scan(page, `catalog coffee with rating form (${theme})`);
     await page.goto('./#/library');
     await page.getByRole('radio', { name: 'Rated' }).click();

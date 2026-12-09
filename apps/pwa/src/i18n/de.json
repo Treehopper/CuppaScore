@@ -26,12 +26,10 @@
     "days": "{count, plural, one {# Tag} other {# Tage}}"
   },
   "nav": {
-    "log": "Loggen",
-    "bags": "Tüten",
-    "stats": "Statistik",
     "discover": "Entdecken",
     "settings": "Einstel­lungen",
-    "library": "Bibliothek"
+    "library": "Bibliothek",
+    "home": "Meine Kaffees"
   },
   "pwa": {
     "newVersion": "Neue Version verfügbar"
@@ -99,21 +97,6 @@
     "2": "Mittel",
     "3": "Dunkel"
   },
-  "form": {
-    "beans": "Bohnen",
-    "ground": "Gemahlen",
-    "capsules": "Kapseln",
-    "pods": "Pads"
-  },
-  "bagStatus": {
-    "unopened": "Ungeöffnet",
-    "open": "Offen",
-    "finished": "Leer"
-  },
-  "warning": {
-    "pastExpiry": "Abgelaufen",
-    "staleRoast": "Vor {days, plural, one {# Tag} other {# Tagen}} geröstet"
-  },
   "error": {
     "NOT_FOUND": "Diesen Eintrag gibt es nicht mehr.",
     "VALIDATION": "Bitte prüfe die markierten Felder.",
@@ -141,42 +124,14 @@
   "page": {
     "notFound": "Seite nicht gefunden"
   },
-  "bags": {
-    "title": "Tüten",
-    "add": "Tüte hinzufügen",
-    "empty": "Noch keine Tüten. Füge den Kaffee hinzu, den du gerade trinkst.",
-    "daysSinceRoast": "{days, plural, one {# Tag} other {# Tage}} nach Röstung",
-    "expiresIn": "Läuft in {days, plural, one {# Tag} other {# Tagen}} ab",
-    "openToday": "Heute geöffnet",
-    "finish": "Als leer markieren",
-    "reopen": "Wieder öffnen",
-    "editTitle": "Tüte bearbeiten",
-    "unnamed": "Tüte"
-  },
-  "bag": {
-    "product": "Produkt",
-    "newProduct": "Neues Produkt…",
-    "label": "Bezeichnung",
-    "labelHint": "z. B. Tüte #3",
-    "weightG": "Gewicht (g)",
-    "priceEur": "Preis (€)",
-    "shop": "Geschäft",
-    "purchasedAt": "Gekauft",
-    "roastDate": "Röstdatum",
-    "expiryDate": "Mindestens haltbar bis",
-    "openedAt": "Geöffnet",
-    "finishedAt": "Leer seit",
-    "form": "Form",
-    "storage": "Aufbewahrung",
-    "notes": "Notizen"
-  },
   "products": {
     "add": "Kaffee hinzufügen",
     "editTitle": "Kaffee bearbeiten",
-    "addHint": "Für einen Kaffee, der nicht in der Bibliothek ist. Rösterei und Name genügen."
+    "addHint": "Für einen Kaffee, der nicht in der Bibliothek ist. Marke und Name genügen.",
+    "details": "Weitere Angaben: Herkunft, Röstung, Etikett"
   },
   "product": {
-    "roaster": "Rösterei",
+    "roaster": "Marke",
     "name": "Name",
     "country": "Land",
     "region": "Region",
@@ -224,7 +179,7 @@
   "welcome": {
     "step": "Schritt {n} von {total}",
     "hello": "Willkommen bei CupLog",
-    "helloText": "Bewerte deine Kaffees direkt aus der Kaffee-Bibliothek und finde heraus, was dir wirklich schmeckt. Wähle zuerst Sprache und Aussehen.",
+    "helloText": "Bewerte die Kaffees, die du kaufst, und sieh im Supermarkt auf einen Blick, was du wieder kaufen und was du im Regal lassen solltest. Wähle zuerst Sprache und Aussehen.",
     "install": "CupLog auf den Startbildschirm",
     "installWhy": "Die installierte App öffnet mit einem Tipp im Vollbild und bewahrt deine Daten zuverlässiger auf.",
     "ios1": "Tippe in Safari auf „Teilen“",
@@ -246,26 +201,6 @@
     "iosWebApp": "Lass „Als Web-App öffnen“ eingeschaltet und tippe auf Hinzufügen",
     "gearHint": "Espresso- oder Filtergeräte lenken die Empfehlungen zu passend gerösteten Kaffees.",
     "start": "Los geht's"
-  },
-  "chart": {
-    "table": "Als Tabelle anzeigen"
-  },
-  "insights": {
-    "empty": "Bewerte ein paar Kaffees, dann erscheint hier deine Statistik.",
-    "distribution": "Wie du bewertest",
-    "likedTags": "Aromen in Kaffees mit 4 ★ oder mehr",
-    "toLibrary": "Zur Bibliothek",
-    "rated": "Bewertete Kaffees",
-    "mean": "Schnitt ★",
-    "favourites": "Favoriten",
-    "top": "Deine besten Kaffees",
-    "starsCol": "Sterne",
-    "coffeesCol": "Kaffees",
-    "byRoaster": "Nach Rösterei",
-    "byOrigin": "Nach Herkunft",
-    "byProcess": "Nach Aufbereitung",
-    "byRoast": "Nach Röstgrad",
-    "groupValue": "{label}: im Schnitt {value} Sterne, {count, plural, one {# Kaffee} other {# Kaffees}}"
   },
   "region": {
     "munich": "München",
@@ -366,7 +301,6 @@
     "noPrice": "Kein Preis angegeben",
     "wish": "Merken",
     "wishlisted": "Gemerkt",
-    "addBag": "Gekauft",
     "shop": "Shop",
     "map": "Karte",
     "dismiss": "Nichts für mich",
@@ -382,7 +316,8 @@
       "coldStartShort": "Eine Auswahl aus dem Katalog"
     },
     "restore": "Ausgeblendete Kaffees wieder zeigen",
-    "restored": "Ausgeblendete Kaffees sind wieder da"
+    "restored": "Ausgeblendete Kaffees sind wieder da",
+    "rateIt": "Bewerten"
   },
   "library": {
     "search": "Kaffees suchen",
@@ -412,8 +347,7 @@
     "tapHint": "Tippe auf einen Stern; die linke Hälfte gibt einen halben.",
     "pickStars": "Noch nicht bewertet",
     "starsValue": "{value} von 5 Sternen",
-    "addDetails": "Aromen und Notiz hinzufügen",
-    "flavours": "Aromen, die du schmeckst",
+    "addDetails": "Notiz hinzufügen",
     "note": "Notiz",
     "notePlaceholder": "Wie bereitest du ihn zu, was magst du daran?",
     "save": "Bewertung speichern",
@@ -423,7 +357,16 @@
     "updated": "Bewertung geändert",
     "cleared": "Bewertung entfernt"
   },
-  "coffee": {
-    "noBags": "Noch keine Tüte dieses Kaffees. Füge eine hinzu, wenn du ihn kaufst, um Röstdatum und Frische zu verfolgen."
+  "home": {
+    "title": "Meine Kaffees",
+    "search": "Meine Kaffees durchsuchen …",
+    "buy": "Wieder kaufen",
+    "avoid": "Lieber im Regal lassen",
+    "okay": "Geht so ({count})",
+    "empty": "Bewerte die Kaffees, die du probiert hast. Hier siehst du dann nach Marke, was du wieder kaufen und was du im Regal lassen solltest.",
+    "noMatch": "Keiner deiner bewerteten Kaffees passt.",
+    "toLibrary": "Kaffees zum Bewerten finden",
+    "rateMore": "Weiteren Kaffee bewerten",
+    "rateMoreHint": "In der Bibliothek suchen oder selbst hinzufügen."
   }
 }

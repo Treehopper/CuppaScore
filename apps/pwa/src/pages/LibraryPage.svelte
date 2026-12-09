@@ -11,7 +11,7 @@
   import { library, PAGE } from '../lib/library.svelte';
   import { query } from '../lib/query.svelte';
 
-  /** Home: every coffee of the library, searchable; tap one to rate it. */
+  /** Every coffee of the library, searchable; tap one to rate it. */
   const FILTERS: { key: LibraryFilter; label: string }[] = $derived([
     { key: 'all', label: t('library.all') },
     { key: 'rated', label: t('library.rated') },
@@ -45,7 +45,8 @@
     ['catalog', 'products'],
   );
 
-  const href = (i: LibraryItem): string => (i.catalog ? `#/library/${encodeURIComponent(i.catalog.id)}` : `#/products/${i.product!.id}`);
+  const href = (i: LibraryItem): string =>
+    `${i.catalog ? `#/library/${encodeURIComponent(i.catalog.id)}` : `#/products/${i.product!.id}`}?from=library`;
   const sub = (i: LibraryItem): string =>
     [
       i.catalog?.roaster ?? i.product!.roaster,

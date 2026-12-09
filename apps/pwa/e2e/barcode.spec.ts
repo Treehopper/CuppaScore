@@ -37,35 +37,32 @@ async function fakeCamera(page: Page, code: string): Promise<void> {
 const KNOWN = '4006381333931';
 const UNKNOWN = '5901234123457';
 
-test('scan in Add bag: unknown code → add the product with the barcode, next scan finds it', async ({ page }) => {
+test('scan on Home: unknown code → add the coffee with the barcode, next scan opens its rating', async ({ page }) => {
   await fakeCamera(page, UNKNOWN);
-  await page.goto('./#/bags/new');
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Skip' }).click();
   await page.getByTestId('scan-barcode').click();
   await expect(page.getByRole('heading', { name: 'Add coffee' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('New barcode')).toBeVisible();
   await expect(page.getByTestId('product-barcode')).toHaveValue(UNKNOWN);
-  await page.getByLabel('Roaster').fill('Dallmayr');
+  await page.getByLabel('Brand').fill('Dallmayr');
   await page.getByLabel('Name').fill('Prodomo');
+  await page.locator('[data-star="2"]').click();
   await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'Add bag' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Prodomo' })).toBeVisible();
 
-  await page.goto('./#/products/new');
-  await page.getByLabel('Roaster').fill('Vits der Kaffee');
-  await page.getByLabel('Name').fill('Guji');
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'Guji' })).toBeVisible();
-
-  await page.goto('./#/bags/new');
-  await expect(page.getByTestId('bag-product')).toHaveValue(/.+/);
+  await page.goto('./#/');
+  await expect(page.getByTestId('avoid')).toBeVisible();
   await page.getByTestId('scan-barcode').click();
   await expect(page.getByText('Found: Dallmayr – Prodomo')).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByTestId('bag-product').locator('option:checked')).toHaveText('Dallmayr – Prodomo');
+  await expect(page.getByRole('heading', { level: 1, name: 'Prodomo' })).toBeVisible();
+  await expect(page.getByRole('slider', { name: 'Your rating' })).toHaveAttribute('aria-valuenow', '2');
 });
 
 test('product form: scan or type a barcode; invalid numbers are refused', async ({ page }) => {
   await fakeCamera(page, KNOWN);
   await page.goto('./#/products/new');
-  await page.getByLabel('Roaster').fill('Vits der Kaffee');
+  await page.getByLabel('Brand').fill('Vits der Kaffee');
   await page.getByLabel('Name').fill('Guji');
   await page.getByTestId('product-barcode').fill('4006381333932');
   await page.getByRole('button', { name: 'Save' }).click();

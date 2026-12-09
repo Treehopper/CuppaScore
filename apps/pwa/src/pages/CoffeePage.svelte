@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { LibraryItem, ProductDto, RateCoffeeInput } from '@cuplog/api';
-  import BagCard from '../components/BagCard.svelte';
   import CoffeeRatingForm from '../components/CoffeeRatingForm.svelte';
   import Icon from '../components/Icon.svelte';
   import PageHeader from '../components/PageHeader.svelte';
@@ -9,6 +8,7 @@
   import { originText, productFromCatalog } from '../lib/catalog';
   import { showError } from '../lib/errors';
   import { query } from '../lib/query.svelte';
+  import { router } from '../lib/router.svelte';
   import { eur, mapUrl } from '../lib/reco';
   import { storagePersistence } from '../lib/storage.svelte';
   import { toasts } from '../lib/toast.svelte';
@@ -17,8 +17,6 @@
   let { catalogId, productId }: { catalogId?: string; productId?: string } = $props();
 
   const coffee = query<LibraryItem>(() => api().getCoffee(catalogId ? { catalogId } : { productId: productId! }), ['products', 'catalog']);
-  const pid = $derived(coffee.data?.product?.id);
-  const bags = query(() => (pid ? api().listBags({ productId: pid }) : Promise.resolve([])), ['bags', 'products']);
   const settings = query(() => api().getSettings(), ['settings']);
   // also for one of your coffees opened by product id
   const wishId = $derived(coffee.data?.catalog?.id);
@@ -91,12 +89,13 @@
     }
   }
 
-  const bagHref = (i: LibraryItem): string =>
-    i.product ? `#/bags/new?product=${i.product.id}` : `#/bags/new?catalog=${encodeURIComponent(i.catalog!.id)}`;
+  // opened from the library search or Discover: back goes there, otherwise home
+  const from = router.current.query.from;
+  const back = from === 'library' || from === 'discover' ? `/${from}` : '/';
 </script>
 
 {#if coffee.error}
-  <PageHeader title={t('page.notFound')} back="/library" />
+  <PageHeader title={t('page.notFound')} {back} />
 {:else if coffee.data}
   {@const i = coffee.data}
   {@const c = i.catalog}
@@ -108,7 +107,7 @@
   {@const roastFor = c?.roastFor ?? p?.roastFor ?? []}
   {@const notes = c?.tastingNotes ?? p?.labelNotes ?? []}
   {@const varietals = c?.varietals ?? p?.varietals ?? []}
-  <PageHeader title={name} back="/library">
+  <PageHeader title={name} {back}>
     {#snippet actions()}
       <button
         type="button"
@@ -162,19 +161,6 @@
       {/if}
     </div>
 
-    <section class="stack">
-      <div class="row head">
-        <h2>{t('bags.title')}</h2>
-        <a class="btn" href={bagHref(i)}><Icon name="plus" size={20} />{t('bags.add')}</a>
-      </div>
-      {#if bags.data?.length}
-        <ul class="list">
-          {#each bags.data as view (view.bag.id)}<li><BagCard {view} /></li>{/each}
-        </ul>
-      {:else}
-        <p class="small muted">{t('coffee.noBags')}</p>
-      {/if}
-    </section>
   </div>
 {/if}
 
@@ -190,15 +176,5 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-  }
-  .head {
-    justify-content: space-between;
-    align-items: center;
-  }
-  .head > * {
-    flex: none;
-  }
-  .head h2 {
-    margin: 0;
   }
 </style>

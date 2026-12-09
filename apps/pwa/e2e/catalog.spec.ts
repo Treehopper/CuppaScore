@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { addBag, loadCatalog, openFromLibrary } from './helpers';
+import { addCoffee, loadCatalog, openFromLibrary } from './helpers';
 
 const HEADER = 'id,roaster,roaster_city,name,origin_countries,region,process,varieties,roast_level,roast_for,tasting_notes,weight_g,price_eur,url,available,updated_at';
 
 test('Settings → Catalog: load Munich, import a custom CSV with bad rows, own data untouched (F4)', async ({ page }) => {
-  await addBag(page, { roaster: 'Vits der Kaffee', name: 'My own Guji' });
+  await addCoffee(page, { roaster: 'Vits der Kaffee', name: 'My own Guji', stars: 4 });
   await page.goto('./#/settings');
   const info = page.getByTestId('catalog-info');
   await expect(info).toContainText('No catalog loaded yet');
@@ -35,10 +35,10 @@ test('Settings → Catalog: load Munich, import a custom CSV with bad rows, own 
   await page.getByTestId('catalog-file').setInputFiles({ name: 'x.csv', mimeType: 'text/csv', buffer: Buffer.from('a,b\n1,2') });
   await expect(page.getByText("This file isn't a catalog CSV")).toBeVisible();
 
-  // own products and bags are untouched
-  await page.goto('./#/bags');
-  await expect(page.getByTestId('bag-card')).toHaveCount(1);
-  await expect(page.getByTestId('bag-card')).toContainText('My own Guji');
+  // your own coffees and ratings are untouched
+  await page.goto('./#/');
+  await expect(page.getByTestId('my-coffee')).toHaveCount(1);
+  await expect(page.getByTestId('my-coffee')).toContainText('My own Guji');
 });
 
 test('the Munich catalog loads offline once the service worker has precached it', async ({ page, context }) => {
@@ -63,7 +63,8 @@ test('choosing no region in the welcome flow loads no catalog', async ({ page })
   await expect(page.getByTestId('catalog-picker')).toHaveCount(0);
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Start rating' }).click();
-  await expect(page).toHaveURL(/#\/library$/);
+  await expect(page).toHaveURL(/#\/$/);
+  await page.goto('./#/library');
   await expect(page.getByTestId('library-no-catalog')).toBeVisible();
   await page.goto('./#/settings');
   await expect(page.getByLabel('Use the Munich catalog')).not.toBeChecked();
@@ -93,29 +94,19 @@ test('Library: search the catalog (also by localised origin), sold-out lots last
   await expect(page.getByTestId('library-search')).toHaveValue('vits ethiopia bonga');
 });
 
-test('Add bag from the catalog: prefill, product created once and reused (F4)', async ({ page }) => {
+test('rating a catalog coffee twice keeps one coffee (F4)', async ({ page }) => {
   await loadCatalog(page);
-  await page.goto('./#/bags/new');
-  const search = page.getByLabel('Find in catalog');
-  const results = page.getByTestId('catalog-result');
-  await search.fill('bonga forest');
-  await results.first().click();
-  await expect(page.getByLabel('Weight (g)')).toHaveValue('250');
-  await expect(page.getByLabel('Price (€)')).toHaveValue('9.00');
-  await expect(page.getByLabel('Shop')).toHaveValue('Vits der Kaffee');
-  await page.getByLabel('Label').fill('Bag #1');
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'Äthiopien Bonga Forest · Bag #1' })).toBeVisible();
-
-  await page.goto('./#/bags/new');
-  await page.getByLabel('Find in catalog').fill('bonga forest');
-  await page.getByTestId('catalog-result').first().click();
-  await page.getByLabel('Label').fill('Bag #2');
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'Äthiopien Bonga Forest · Bag #2' })).toBeVisible();
-  // one coffee with both bags
   await openFromLibrary(page, 'bonga forest', 'Äthiopien Bonga Forest');
-  await expect(page.getByTestId('bag-card')).toHaveCount(2);
+  await page.locator('[data-star="4"]').click();
+  await page.getByTestId('rating-save').click();
+  await expect(page.getByText('Rating saved')).toBeVisible();
+  await openFromLibrary(page, 'bonga forest', 'Äthiopien Bonga Forest');
+  await page.locator('[data-star="5"]').click();
+  await page.getByRole('button', { name: 'Update rating' }).click();
+  await expect(page.getByText('Rating updated')).toBeVisible();
+  await page.goto('./#/');
+  await expect(page.getByTestId('my-coffee')).toHaveCount(1);
+  await expect(page.getByTestId('my-coffee')).toContainText('5');
 });
 
 test.describe('catalog update on start (E3)', () => {
@@ -125,7 +116,7 @@ test.describe('catalog update on start (E3)', () => {
   test('a newer published catalog is imported on start and announced', async ({ page }) => {
     await page.goto('./#/welcome');
     await page.getByRole('button', { name: 'Skip' }).click();
-    await expect(page).toHaveURL(/#\/library$/);
+    await expect(page).toHaveURL(/#\/$/);
     await loadCatalog(page);
 
     const original = await (await page.request.get('./catalog/munich.csv')).text();

@@ -40,11 +40,11 @@ test('welcome flow: theme preview, region catalog, favourites, gear; shown only 
   await page.getByLabel('V60').uncheck();
   await page.getByRole('button', { name: 'Start rating' }).click();
 
-  await expect(page).toHaveURL(/#\/library$/);
+  await expect(page).toHaveURL(/#\/$/);
   await expect(page.getByRole('navigation')).toBeVisible();
-  await page.getByRole('radio', { name: '♥' }).click();
-  await expect(page.getByTestId('library-item')).toHaveCount(1);
-  await expect(page.getByTestId('library-item')).toContainText('Äthiopien Bonga Forest');
+  // the favourite is on the shortlist right away
+  await expect(page.getByTestId('my-coffee')).toHaveCount(1);
+  await expect(page.getByTestId('my-coffee')).toContainText('Äthiopien Bonga Forest');
 
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByTestId('catalog-info')).toContainText(/Munich: \d{3} coffees/);
@@ -60,12 +60,12 @@ test('welcome flow: theme preview, region catalog, favourites, gear; shown only 
 });
 
 test('skip finishes the flow; deep links never show it', async ({ page }) => {
-  await page.goto('./#/bags');
-  await expect(page.getByRole('heading', { level: 1, name: 'Bags' })).toBeVisible();
+  await page.goto('./#/library');
+  await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
   await page.goto('./');
   await expect(page).toHaveURL(/#\/welcome$/);
   await page.getByRole('button', { name: 'Skip' }).click();
-  await expect(page).toHaveURL(/#\/library$/);
+  await expect(page).toHaveURL(/#\/$/);
   await page.goto('./');
   await expect(page.getByRole('navigation')).toBeVisible();
   await expect(page).not.toHaveURL(/welcome/);

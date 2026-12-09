@@ -31,7 +31,7 @@ import type { z } from 'zod';
 import { exportAll, exportRatingsCsv, importAll, type ImportMode, type ImportReport } from './data';
 import { DomainError } from './errors';
 import { buildInsights, type InsightsView } from './insights';
-import { buildLibrary, type LibraryItem, type LibraryQuery, type LibraryView } from './library';
+import { buildLibrary, buildMyCoffees, type LibraryItem, type LibraryQuery, type LibraryView, type MyCoffeesQuery, type MyCoffeesView } from './library';
 import { buildRecommendations, type RecommendationsView, type RecoQuery } from './recommendations';
 import { getCatalogInfo, importCatalogCsv, type CatalogImportReport, type CatalogInfo } from './catalog';
 import type { CatalogSource, Ctx, Repositories } from './ports';
@@ -200,6 +200,12 @@ export class CupLogService {
   async listLibrary(q: LibraryQuery = {}): Promise<LibraryView> {
     const [catalog, products] = await Promise.all([this.repos.catalog.list(), this.repos.products.list(this.owner)]);
     return buildLibrary(catalog, products, q);
+  }
+
+  /** Home: what to buy and what to leave on the shelf, by brand. */
+  async listMyCoffees(q: MyCoffeesQuery = {}): Promise<MyCoffeesView> {
+    const [catalog, products] = await Promise.all([this.repos.catalog.list(), this.repos.products.list(this.owner)]);
+    return buildMyCoffees(catalog, products, q);
   }
 
   /**

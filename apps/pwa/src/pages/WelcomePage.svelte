@@ -76,7 +76,7 @@
   }
 
   async function finish(extra: Parameters<ReturnType<typeof api>['updateSettings']>[0] = {}): Promise<void> {
-    if (await save({ ...extra, onboardingCompletedAt: new Date().toISOString() })) router.go('/library', { replace: true });
+    if (await save({ ...extra, onboardingCompletedAt: new Date().toISOString() })) router.go('/', { replace: true });
   }
 
   function go(i: number): void {

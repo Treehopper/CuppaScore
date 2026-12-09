@@ -26,12 +26,10 @@
     "days": "{count, plural, one {# día} other {# días}}"
   },
   "nav": {
-    "log": "Registrar",
-    "bags": "Bolsas",
-    "stats": "Estadísticas",
     "discover": "Descubrir",
     "settings": "Ajustes",
-    "library": "Biblioteca"
+    "library": "Biblioteca",
+    "home": "Mis cafés"
   },
   "pwa": {
     "newVersion": "Nueva versión disponible"
@@ -99,21 +97,6 @@
     "2": "Medio",
     "3": "Oscuro"
   },
-  "form": {
-    "beans": "Grano",
-    "ground": "Molido",
-    "capsules": "Cápsulas",
-    "pods": "Monodosis"
-  },
-  "bagStatus": {
-    "unopened": "Sin abrir",
-    "open": "Abierta",
-    "finished": "Terminada"
-  },
-  "warning": {
-    "pastExpiry": "Caducada",
-    "staleRoast": "Tostado hace {days, plural, one {# día} other {# días}}"
-  },
   "error": {
     "NOT_FOUND": "Este elemento ya no existe.",
     "VALIDATION": "Revisa los campos marcados.",
@@ -141,42 +124,14 @@
   "page": {
     "notFound": "Página no encontrada"
   },
-  "bags": {
-    "title": "Bolsas",
-    "add": "Añadir bolsa",
-    "empty": "Aún no hay bolsas. Añade el café que estás tomando.",
-    "daysSinceRoast": "{days, plural, one {# día} other {# días}} tras el tueste",
-    "expiresIn": "Caduca en {days, plural, one {# día} other {# días}}",
-    "openToday": "Abierta hoy",
-    "finish": "Marcar como terminada",
-    "reopen": "Reabrir",
-    "editTitle": "Editar bolsa",
-    "unnamed": "Bolsa"
-  },
-  "bag": {
-    "product": "Producto",
-    "newProduct": "Nuevo producto…",
-    "label": "Etiqueta",
-    "labelHint": "p. ej. Bolsa n.º 3",
-    "weightG": "Peso (g)",
-    "priceEur": "Precio (€)",
-    "shop": "Tienda",
-    "purchasedAt": "Comprado",
-    "roastDate": "Fecha de tueste",
-    "expiryDate": "Consumir preferentemente antes de",
-    "openedAt": "Abierta",
-    "finishedAt": "Terminada",
-    "form": "Formato",
-    "storage": "Conservación",
-    "notes": "Notas"
-  },
   "products": {
     "add": "Añadir café",
     "editTitle": "Editar café",
-    "addHint": "Para un café que no está en la biblioteca. Bastan tostador y nombre."
+    "addHint": "Para un café que no está en la biblioteca. Basta con la marca y el nombre.",
+    "details": "Más detalles: origen, tueste, etiqueta"
   },
   "product": {
-    "roaster": "Tostador",
+    "roaster": "Marca",
     "name": "Nombre",
     "country": "País",
     "region": "Región",
@@ -224,7 +179,7 @@
   "welcome": {
     "step": "Paso {n} de {total}",
     "hello": "Bienvenido a CupLog",
-    "helloText": "Valora los cafés que tomas desde la biblioteca de cafés y descubre lo que de verdad te gusta. Elige primero idioma y aspecto.",
+    "helloText": "Valora los cafés que compras y ve de un vistazo en el súper qué volver a comprar y qué dejar en la estantería. Elige primero idioma y aspecto.",
     "install": "Pon CupLog en tu pantalla de inicio",
     "installWhy": "La app instalada se abre con un toque a pantalla completa y guarda tus datos de forma más fiable.",
     "ios1": "Toca Compartir en la barra de Safari",
@@ -246,26 +201,6 @@
     "iosWebApp": "Deja activado «Abrir como app web» y toca Añadir",
     "gearHint": "El equipo de espresso o filtro orienta las recomendaciones hacia cafés tostados para él.",
     "start": "Empezar"
-  },
-  "chart": {
-    "table": "Ver como tabla"
-  },
-  "insights": {
-    "empty": "Valora algunos cafés y aquí aparecerán tus estadísticas.",
-    "distribution": "Cómo valoras",
-    "likedTags": "Sabores en cafés con 4 ★ o más",
-    "toLibrary": "Abrir la biblioteca",
-    "rated": "Cafés valorados",
-    "mean": "Media ★",
-    "favourites": "Favoritos",
-    "top": "Tus mejores cafés",
-    "starsCol": "Estrellas",
-    "coffeesCol": "Cafés",
-    "byRoaster": "Por tostador",
-    "byOrigin": "Por origen",
-    "byProcess": "Por proceso",
-    "byRoast": "Por tueste",
-    "groupValue": "{label}: {value} estrellas de media, {count, plural, one {# café} other {# cafés}}"
   },
   "region": {
     "munich": "Múnich",
@@ -366,7 +301,6 @@
     "noPrice": "Sin precio",
     "wish": "Guardar",
     "wishlisted": "Guardado",
-    "addBag": "Comprado",
     "shop": "Tienda",
     "map": "Mapa",
     "dismiss": "No es para mí",
@@ -382,7 +316,8 @@
       "coldStartShort": "Una selección del catálogo"
     },
     "restore": "Volver a mostrar los cafés ocultos",
-    "restored": "Los cafés ocultos han vuelto"
+    "restored": "Los cafés ocultos han vuelto",
+    "rateIt": "Valorar"
   },
   "library": {
     "search": "Buscar cafés",
@@ -412,8 +347,7 @@
     "tapHint": "Toca una estrella; la mitad izquierda da media.",
     "pickStars": "Aún sin valorar",
     "starsValue": "{value} de 5 estrellas",
-    "addDetails": "Añadir sabores y una nota",
-    "flavours": "Sabores que notas",
+    "addDetails": "Añadir una nota",
     "note": "Nota",
     "notePlaceholder": "¿Cómo lo preparas, qué te gusta?",
     "save": "Guardar valoración",
@@ -423,7 +357,16 @@
     "updated": "Valoración actualizada",
     "cleared": "Valoración quitada"
   },
-  "coffee": {
-    "noBags": "Aún no hay bolsas de este café. Añade una al comprarlo para seguir la fecha de tueste y la frescura."
+  "home": {
+    "title": "Mis cafés",
+    "search": "Buscar en mis cafés …",
+    "buy": "Volver a comprar",
+    "avoid": "Mejor dejarlo en la estantería",
+    "okay": "Regular ({count})",
+    "empty": "Valora los cafés que has probado. Aquí verás luego, por marca, qué volver a comprar y qué dejar en la estantería.",
+    "noMatch": "Ninguno de tus cafés valorados coincide.",
+    "toLibrary": "Buscar cafés para valorar",
+    "rateMore": "Valorar otro café",
+    "rateMoreHint": "Busca en la biblioteca o añádelo tú."
   }
 }

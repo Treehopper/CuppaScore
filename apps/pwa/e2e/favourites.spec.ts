@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { addCoffee, loadCatalog, openFromLibrary } from './helpers';
 
-test('favourites without a bag: from the library or by hand, ♥ filter, reused by Add bag', async ({ page }) => {
+test('favourites without a rating: from the library or by hand, ♥ filter, on the shortlist', async ({ page }) => {
   await loadCatalog(page);
 
   // from the library
@@ -13,7 +13,7 @@ test('favourites without a bag: from the library or by hand, ♥ filter, reused 
   // by hand
   await page.goto('./#/products/new?favourite=1');
   await expect(page.getByTestId('product-favourite')).toBeChecked();
-  await page.getByLabel('Roaster').fill('Kaffeerösterei am Eck');
+  await page.getByLabel('Brand').fill('Kaffeerösterei am Eck');
   await page.getByLabel('Name').fill('Hausmischung');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('heading', { name: 'Hausmischung' })).toBeVisible();
@@ -27,16 +27,16 @@ test('favourites without a bag: from the library or by hand, ♥ filter, reused 
   await expect(page.getByTestId('library-item')).toHaveCount(1);
   await expect(page.getByTestId('library-item')).toContainText('Äthiopien Bonga Forest');
 
-  // buying a bag of a favourite later reuses its product
-  await page.goto('./#/bags/new');
-  await page.getByLabel('Find in catalog').fill('vits ethiopia bonga');
-  await page.getByTestId('catalog-result').first().click();
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: /Äthiopien Bonga Forest · / })).toBeVisible();
-  await page.goto('./#/library');
-  await expect(page.getByTestId('library-item')).toHaveCount(1);
-  await page.getByTestId('library-item').click();
-  await expect(page.getByTestId('bag-card')).toHaveCount(1);
+  // an unrated favourite is one to buy; rating it later reuses its product
+  await page.goto('./#/');
+  await expect(page.getByTestId('my-coffee')).toHaveCount(1);
+  await page.getByTestId('my-coffee').click();
+  await page.locator('[data-star="2"]').click();
+  await page.getByTestId('rating-save').click();
+  await expect(page.getByText('Rating saved')).toBeVisible();
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page.getByTestId('avoid')).toBeVisible();
+  await expect(page.getByTestId('my-coffee')).toHaveCount(1);
 });
 
 test('an own coffee opens on its page', async ({ page }) => {

@@ -41,7 +41,7 @@
     <button type="button" class="icon-text" aria-pressed={rec.wishlisted} onclick={() => onwish(!rec.wishlisted)}>
       <Icon name="heart" size={20} />{rec.wishlisted ? t('discover.wishlisted') : t('discover.wish')}
     </button>
-    <a class="btn icon-text" href={`#/bags/new?catalog=${encodeURIComponent(c.id)}`}><Icon name="bag" size={20} />{t('discover.addBag')}</a>
+    <a class="btn" href={`#/library/${encodeURIComponent(c.id)}?from=discover`}>{t('discover.rateIt')}</a>
     {#if c.url}<a class="btn btn-ghost" href={c.url} target="_blank" rel="noopener noreferrer">{t('discover.shop')}</a>{/if}
     <a class="btn btn-ghost icon-text" href={mapUrl(c)} target="_blank" rel="noopener noreferrer"><Icon name="map" size={20} />{t('discover.map')}</a>
     {#if ondismiss}<button type="button" class="btn-ghost" onclick={ondismiss}>{t('discover.dismiss')}</button>{/if}

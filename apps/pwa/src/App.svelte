@@ -5,17 +5,14 @@
   import { applyLangEffect } from './i18n/i18n.svelte';
   import { router } from './lib/router.svelte';
   import { api } from './lib/api';
-  import BagDetailPage from './pages/BagDetailPage.svelte';
-  import BagFormPage from './pages/BagFormPage.svelte';
-  import BagsPage from './pages/BagsPage.svelte';
   import CoffeePage from './pages/CoffeePage.svelte';
   import DiscoverPage from './pages/DiscoverPage.svelte';
+  import HomePage from './pages/HomePage.svelte';
   import LibraryPage from './pages/LibraryPage.svelte';
   import NotFound from './pages/NotFound.svelte';
   import ProductFormPage from './pages/ProductFormPage.svelte';
   import WelcomePage from './pages/WelcomePage.svelte';
   import SettingsPage from './pages/SettingsPage.svelte';
-  import StatsPage from './pages/StatsPage.svelte';
   import { applyThemeEffect } from './themes/apply.svelte';
   import { syncRegionCatalog } from './lib/catalog';
 
@@ -35,34 +32,24 @@
   }
 
   const route = $derived(router.current);
-  const section = $derived(route.segments[0] ?? 'library');
+  const section = $derived(route.segments[0] ?? '');
   const sub = $derived(route.segments[1]);
   const action = $derived(route.segments[2]);
 </script>
 
 <UpdateBanner />
 <main class:bare={section === 'welcome'}>
-  {#if section === 'library'}
+  {#if section === ''}
+    <HomePage />
+  {:else if section === 'library'}
     {#if sub}
       {#key sub}<CoffeePage catalogId={sub} />{/key}
     {:else}
       <LibraryPage />
     {/if}
-  {:else if section === 'bags'}
-    {#if !sub}
-      <BagsPage />
-    {:else if sub === 'new'}
-      {#key route.query.product}<BagFormPage />{/key}
-    {:else if action === 'edit'}
-      {#key sub}
-        {#await api().getBag(sub) then view}<BagFormPage initial={view.bag} />{:catch}<NotFound />{/await}
-      {/key}
-    {:else}
-      {#key sub}<BagDetailPage id={sub} />{/key}
-    {/if}
   {:else if section === 'products'}
     {#if !sub}
-      <LibraryPage />
+      <HomePage />
     {:else if sub === 'new'}
       <ProductFormPage />
     {:else if action === 'edit'}
@@ -74,8 +61,6 @@
     {/if}
   {:else if section === 'welcome'}
     <WelcomePage />
-  {:else if section === 'stats'}
-    <StatsPage />
   {:else if section === 'discover'}
     <DiscoverPage />
   {:else if section === 'settings' || section === 'about'}

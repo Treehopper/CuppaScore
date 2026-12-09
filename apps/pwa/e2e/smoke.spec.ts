@@ -5,7 +5,7 @@ test('app shell loads under the base path with navigation', async ({ page }) => 
   // first launch at the root opens the welcome flow
   await page.getByRole('button', { name: 'Skip' }).click();
   await expect(page.getByRole('navigation')).toBeVisible();
-  await expect(page.getByRole('navigation').getByRole('link', { name: 'Library' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'My coffees' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('navigation').getByRole('link', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/#\/settings$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();

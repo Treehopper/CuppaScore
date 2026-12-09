@@ -4,4 +4,4 @@
 </script>
 
 <PageHeader title={t('page.notFound')} />
-<a href="#/log">{t('nav.log')}</a>
+<a href="#/">{t('nav.home')}</a>

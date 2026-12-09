@@ -86,3 +86,71 @@ export function buildLibrary(catalog: readonly CatalogProduct[], products: reado
   }
   return { items: items.slice(0, q.limit ?? 50), total: items.length };
 }
+
+/** At the shelf: buy it again, it was okay, or leave it there. */
+export type Verdict = 'buy' | 'okay' | 'avoid';
+
+/** Stars at or above this mean "buy"; at or below `AVOID_MAX`, "avoid"; in between, "okay". */
+export const BUY_MIN = 3.5;
+export const AVOID_MAX = 2.5;
+
+/** Your verdict on a coffee: from its stars, a favourite you haven't rated is a "buy"; null when you have neither. */
+export function verdictOf(p: Pick<Product, 'rating' | 'favourite'> | null): Verdict | null {
+  if (!p) return null;
+  if (!p.rating) return p.favourite ? 'buy' : null;
+  return p.rating.stars >= BUY_MIN ? 'buy' : p.rating.stars <= AVOID_MAX ? 'avoid' : 'okay';
+}
+
+/** One brand's coffees within a verdict. */
+export interface BrandGroup {
+  brand: string;
+  items: LibraryItem[];
+}
+
+export type MyCoffeesView = Record<Verdict, BrandGroup[]> & {
+  /** coffees in all groups */
+  total: number;
+};
+
+export type MyCoffeesQuery = Pick<LibraryQuery, 'text' | 'originNames'>;
+
+const brandKey = (s: string): string => s.trim().toLocaleLowerCase('de');
+const starsOf = (i: LibraryItem): number => i.product?.rating?.stars ?? Number.POSITIVE_INFINITY;
+const nameOf = (i: LibraryItem): string => i.catalog?.name ?? i.product!.name;
+
+/**
+ * The coffees you rated (and unrated favourites) by verdict, grouped by brand: brands A–Z,
+ * the best first under "buy" and "okay", the worst first under "avoid".
+ */
+export function buildMyCoffees(catalog: readonly CatalogProduct[], products: readonly Product[], q: MyCoffeesQuery = {}): MyCoffeesView {
+  const { items } = buildLibrary(catalog, products, { ...q, limit: Number.MAX_SAFE_INTEGER });
+  const view: MyCoffeesView = { buy: [], okay: [], avoid: [], total: 0 };
+  const groups = new Map<string, BrandGroup>();
+  for (const i of items) {
+    const verdict = verdictOf(i.product);
+    if (!verdict) continue;
+    const brand = i.catalog?.roaster ?? i.product!.roaster;
+    const key = `${verdict}|${brandKey(brand)}`;
+    let g = groups.get(key);
+    if (!g) {
+      g = { brand, items: [] };
+      groups.set(key, g);
+      view[verdict].push(g);
+    }
+    g.items.push(i);
+    view.total++;
+  }
+  const collator = new Intl.Collator('de', { sensitivity: 'base', numeric: true });
+  for (const verdict of ['buy', 'okay', 'avoid'] as const) {
+    const dir = verdict === 'avoid' ? 1 : -1;
+    for (const g of view[verdict]) {
+      g.items.sort((a, b) => {
+        const sa = starsOf(a);
+        const sb = starsOf(b);
+        return (sa === sb ? 0 : sa < sb ? -dir : dir) || collator.compare(nameOf(a), nameOf(b));
+      });
+    }
+    view[verdict].sort((a, b) => collator.compare(a.brand, b.brand));
+  }
+  return view;
+}

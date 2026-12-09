@@ -22,7 +22,8 @@ async function textProblems(page: Page, width = 360): Promise<string[]> {
       if (!text || !el || el.closest('select, option, script, style, .visually-hidden, [hidden], [aria-hidden="true"]')) continue;
       if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: false })) continue;
       let fixed = false;
-      for (let a: Element | null = el; a; a = a.parentElement) if (getComputedStyle(a).position === 'fixed') fixed = true;
+      // fixed and sticky bars float above the content that scrolls under them
+      for (let a: Element | null = el; a; a = a.parentElement) if (['fixed', 'sticky'].includes(getComputedStyle(a).position)) fixed = true;
       const range = document.createRange();
       range.selectNodeContents(n);
       // nearest scroll/clip box: text scrolled out of view vertically is hidden, not a problem
@@ -94,7 +95,7 @@ for (const locale of ['de', 'en-XA']) {
       }, locale);
     };
 
-    test('library, a coffee with its rating form, stats', async ({ page }) => {
+    test('library, a coffee with its rating form, home', async ({ page }) => {
       await loadCatalog(page);
       await useLocale(page);
       await page.goto('./#/library');
@@ -106,14 +107,14 @@ for (const locale of ['de', 'en-XA']) {
       await page.getByTestId('coffee-rating').getByRole('button').first().click();
       expect(await textProblems(page), 'coffee').toEqual([]);
       await page.getByTestId('rating-save').click();
-      await page.goto('./#/stats');
-      await page.locator('h1').first().waitFor();
-      expect(await textProblems(page), 'stats').toEqual([]);
+      await page.goto('./#/');
+      await expect(page.getByTestId('my-coffee').first()).toBeVisible();
+      expect(await textProblems(page), 'home').toEqual([]);
     });
 
-    for (const path of ['#/library', '#/products/new', '#/bags/new', '#/settings', '#/bags', '#/stats', '#/discover']) {
+    for (const path of ['#/', '#/library', '#/products/new', '#/settings', '#/discover']) {
       test(path, async ({ page }) => {
-        await page.goto('./#/bags');
+        await page.goto('./#/library');
         await useLocale(page);
         await page.goto(`./${path}`);
         await page.reload();
@@ -123,21 +124,23 @@ for (const locale of ['de', 'en-XA']) {
       });
     }
 
-    test('catalog picker results and the picked entry', async ({ page }) => {
+    test('catalog picker results and the picked favourite', async ({ page }) => {
       await loadCatalog(page);
       await useLocale(page);
-      await page.goto('./#/bags/new');
+      await page.goto('./#/welcome');
       await page.reload();
+      // the favourites step has the catalog picker: hello → install → region → favourites
+      for (let step = 0; step < 3; step++) await page.getByTestId('welcome-next').click();
       await page.getByRole('searchbox').fill('man versus');
       await expect(page.getByTestId('catalog-result').first()).toBeVisible();
       expect(await textProblems(page), 'results').toEqual([]);
       await page.getByTestId('catalog-result').nth(1).click();
-      await expect(page.getByTestId('catalog-picked')).toBeVisible();
+      await expect(page.getByTestId('welcome-favourites').getByRole('listitem')).toHaveCount(1);
       expect(await textProblems(page), 'picked').toEqual([]);
     });
 
     test('welcome flow', async ({ page }) => {
-      await page.goto('./#/bags');
+      await page.goto('./#/library');
       await useLocale(page);
       await page.goto('./#/welcome');
       await page.reload();

@@ -3,10 +3,10 @@
   import type { CoffeeRatingDto } from '@cuplog/api';
   import { fmtDate } from '../i18n/format';
   import { t } from '../i18n/i18n.svelte';
-  import { FLAVOUR_TAGS, type FlavourTag } from '../lib/domain';
+  import type { FlavourTag } from '../lib/domain';
   import StarInput from './StarInput.svelte';
 
-  /** Your one rating of a coffee: stars, optional flavour tags and a note. */
+  /** Your one rating of a coffee: stars and an optional note (flavour tags from older ratings are kept as they are). */
   let {
     rating,
     busy = false,
@@ -22,24 +22,14 @@
 
   // edits a copy; a saved rating from elsewhere resets it (see the {#key} in CoffeePage)
   let stars = $state(untrack(() => rating?.stars ?? null));
-  let tags = $state<FlavourTag[]>(untrack(() => [...(rating?.flavourTags ?? [])]));
   let note = $state(untrack(() => rating?.note ?? ''));
-  let more = $state(untrack(() => !!rating && (rating.flavourTags.length > 0 || rating.note !== '')));
+  let more = $state(untrack(() => !!rating?.note));
 
-  const dirty = $derived(
-    stars !== (rating?.stars ?? null) ||
-      note.trim() !== (rating?.note ?? '') ||
-      tags.length !== (rating?.flavourTags.length ?? 0) ||
-      tags.some((x) => !rating?.flavourTags.includes(x)),
-  );
-
-  function toggle(tag: FlavourTag): void {
-    tags = tags.includes(tag) ? tags.filter((x) => x !== tag) : [...tags, tag];
-  }
+  const dirty = $derived(stars !== (rating?.stars ?? null) || note.trim() !== (rating?.note ?? ''));
 
   function submit(e: SubmitEvent): void {
     e.preventDefault();
-    if (stars !== null) onsave({ stars, flavourTags: tags, note: note.trim() });
+    if (stars !== null) onsave({ stars, flavourTags: rating?.flavourTags ?? [], note: note.trim() });
   }
 </script>
 
@@ -52,14 +42,6 @@
   {#if stars === null}<p class="small muted">{t('rate.tapHint')}</p>{/if}
 
   {#if more}
-    <div class="field">
-      <span id="{uid}-tags">{t('rate.flavours')}</span>
-      <div class="chips" role="group" aria-labelledby="{uid}-tags">
-        {#each FLAVOUR_TAGS as tag (tag)}
-          <button type="button" class="chip" aria-pressed={tags.includes(tag)} onclick={() => toggle(tag)}>{t(`flavour.${tag}`)}</button>
-        {/each}
-      </div>
-    </div>
     <label class="field">
       <span>{t('rate.note')}</span>
       <textarea rows="3" bind:value={note} maxlength="2000" placeholder={t('rate.notePlaceholder')}></textarea>

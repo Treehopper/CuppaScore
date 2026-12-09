@@ -1,15 +1,9 @@
-import type { BagView, ProductDto } from '@cuplog/api';
+import type { ProductDto } from '@cuplog/api';
 import { t } from '../i18n/i18n.svelte';
 
 /** "Vits der Kaffee – Ethiopia Guji Natural" */
 export function productTitle(p: Pick<ProductDto, 'roaster' | 'name'> | null | undefined): string {
   return p ? `${p.roaster} – ${p.name}` : t('product.unknown');
-}
-
-/** "Guji Natural · Bag #3" */
-export function bagTitle(v: Pick<BagView, 'bag' | 'product'>): string {
-  const name = v.product ? v.product.name : t('product.unknown');
-  return `${name} · ${v.bag.label || t('bags.unnamed')}`;
 }
 
 /** Comma-separated text ⇄ string list (varietals, label notes). */

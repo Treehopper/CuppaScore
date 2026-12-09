@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const base = (process.env.BASE_PATH?.trim() || '/').replace(/^\/?/, '/').replace(/\/?$/, '/');
-const port = 4173;
+// E2E_PORT: when 4173 is taken by another project's preview server (it would be reused)
+const port = Number(process.env.E2E_PORT) || 4173;
 
 export default defineConfig({
   testDir: 'apps/pwa/e2e',
@@ -19,7 +20,7 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'pnpm run preview',
+    command: `pnpm --filter @cuplog/pwa exec vite preview --host 0.0.0.0 --port ${port} --strictPort`,
     url: `http://localhost:${port}${base}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
