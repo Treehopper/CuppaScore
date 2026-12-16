@@ -93,7 +93,7 @@ export function describeRepositoryContract(name: string, make: () => Promise<Rep
       const c = (id: string, name: string) => ({
         id, roaster: 'Vits der Kaffee', roasterCity: 'München', name, originCountries: ['ET'], region: null, process: null,
         varietals: [], roastLevel: 2, roastFor: ['filter' as const], tastingNotes: ['Jasmin'], weightG: 250, priceEur: null,
-        url: null, available: false, updatedAt: '2026-10-17', source: 'munich',
+        url: null, available: false, updatedAt: '2026-10-17', reviews: [], source: 'munich',
       });
       await repos.catalog.putMany([c('a', 'A'), c('b', 'B')]);
       await repos.catalog.putMany([c('a', 'A2')]);

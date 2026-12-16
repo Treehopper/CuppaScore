@@ -62,8 +62,26 @@ describe('parseCatalogCsv', () => {
       url: 'https://vits.de/guji',
       available: true,
       updatedAt: '2026-10-17',
+      reviews: [],
       source: 'munich',
     } satisfies CatalogProduct);
+  });
+
+  it('reads the optional reviews column and leaves out unreadable reviews', () => {
+    const text = [
+      `${HEADER},reviews`,
+      `${row()},"4.67/5 (3) ninefine.de;8,6/10 (12) example.org https://example.org/r/1;nonsense;6/5 (2) x.de"`,
+      `${row({ id: 'second' })},`,
+    ].join('\n');
+    const res = parseCatalogCsv(text, 'munich');
+    expect(res.ok && res.products.map((p) => p.reviews)).toEqual([
+      [
+        { source: 'ninefine.de', rating: 4.67, best: 5, count: 3, url: null },
+        { source: 'example.org', rating: 8.6, best: 10, count: 12, url: 'https://example.org/r/1' },
+      ],
+      [],
+    ]);
+    expect(res.ok && res.skipped).toEqual([]);
   });
 
   it('accepts empty optional cells (e.g. no price for Dallmayr)', () => {

@@ -3,6 +3,7 @@
   import CoffeeRatingForm from '../components/CoffeeRatingForm.svelte';
   import Icon from '../components/Icon.svelte';
   import PageHeader from '../components/PageHeader.svelte';
+  import ReviewsBadge from '../components/ReviewsBadge.svelte';
   import { t } from '../i18n/i18n.svelte';
   import { api } from '../lib/api';
   import { originText, productFromCatalog } from '../lib/catalog';
@@ -147,6 +148,25 @@
       {#if !c}<p class="small muted">{t('library.ownHint')}</p>{/if}
     </section>
 
+    {#if c?.reviews?.length}
+      <section class="card reviews" aria-labelledby="c-reviews" data-testid="coffee-reviews">
+        <h2 id="c-reviews">{t('library.reviewsTitle')}</h2>
+        <ul class="list">
+          {#each [...c.reviews].sort((a, b) => b.count - a.count) as r (r.source)}
+            {@const href = r.url ?? c.url}
+            <li>
+              {#if href}
+                <a {href} target="_blank" rel="noopener noreferrer"><ReviewsBadge review={r} source /></a>
+              {:else}
+                <ReviewsBadge review={r} source />
+              {/if}
+            </li>
+          {/each}
+        </ul>
+        <p class="small muted">{t('library.reviewsNote')}</p>
+      </section>
+    {/if}
+
     {#key `${p?.id}:${p?.rating?.ratedAt ?? ''}`}
       <CoffeeRatingForm rating={p?.rating ?? null} {busy} onsave={(r) => rate(i, r)} onclear={() => clear(i)} />
     {/key}
@@ -171,6 +191,17 @@
   }
   .facts p:last-child {
     margin-bottom: 0;
+  }
+  .reviews h2 {
+    font-size: 1rem;
+  }
+  .reviews a {
+    display: inline-flex;
+    min-height: var(--tap);
+    align-items: center;
+  }
+  .reviews p {
+    margin: 0.25rem 0 0;
   }
   .links {
     display: flex;

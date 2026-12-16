@@ -7,6 +7,7 @@ export { CATALOG_REGIONS, type CatalogRegion } from './vocab';
  * Catalog products from a CSV file (owner feedback F4; replaces README §6's catalog.json for v1).
  * Header: id,roaster,roaster_city,name,origin_countries,region,process,varieties,roast_level,
  * roast_for,tasting_notes,weight_g,price_eur,url,available,updated_at — list cells use `;`.
+ * Optional column `reviews`: online review summaries, `rating/best (count) source [url]` each.
  */
 export const CATALOG_CSV_COLUMNS = [
   'id',
@@ -27,6 +28,35 @@ export const CATALOG_CSV_COLUMNS = [
   'updated_at',
 ] as const;
 export type CatalogCsvColumn = (typeof CATALOG_CSV_COLUMNS)[number];
+
+/** What a shop or review site publishes about a coffee: only the aggregate, never review texts. */
+export const CatalogReview = z.object({
+  /** where it was read, e.g. the shop's host name */
+  source: z.string().min(1).max(80),
+  rating: z.number().positive().max(100),
+  /** the scale's top, usually 5 */
+  best: z.number().positive().max(100),
+  count: z.number().int().positive().max(10_000_000),
+  /** the page with the reviews, when it isn't the product's own `url` */
+  url: z.url().max(500).nullable(),
+});
+export type CatalogReview = z.infer<typeof CatalogReview>;
+
+const REVIEW_CELL = /^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?) \((\d+)\) (\S+)(?: (https?:\/\/\S+))?$/;
+
+/** `4.67/5 (3) ninefine.de` (+ optional url) → review; null when the cell doesn't match. */
+export function parseReviewCell(s: string): CatalogReview | null {
+  const m = REVIEW_CELL.exec(s.trim());
+  if (!m) return null;
+  const r = CatalogReview.safeParse({
+    source: m[4],
+    rating: Number(m[1]!.replace(',', '.')),
+    best: Number(m[2]!.replace(',', '.')),
+    count: Number(m[3]),
+    url: m[5] ?? null,
+  });
+  return r.success && r.data.rating <= r.data.best ? r.data : null;
+}
 
 export const CatalogProduct = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).max(200),
@@ -49,6 +79,8 @@ export const CatalogProduct = z.object({
   /** sold-out lots stay so older bags can still be picked */
   available: z.boolean(),
   updatedAt: IsoDate,
+  /** online review summaries (absent on rows stored before reviews existed) */
+  reviews: z.array(CatalogReview).max(10).default([]),
   /** where the row came from: a region file (`munich`) or `file` for a custom import */
   source: z.string().min(1).max(40),
 });
@@ -139,6 +171,7 @@ export function parseCatalogCsv(text: string, source: string): CatalogCsvResult 
   const missing = CATALOG_CSV_COLUMNS.filter((c) => !header.includes(c));
   if (missing.length) return { ok: false, problem: { code: 'CATALOG_CSV_HEADER', missing } };
   const col = Object.fromEntries(CATALOG_CSV_COLUMNS.map((c) => [c, header.indexOf(c)])) as Record<CatalogCsvColumn, number>;
+  const reviewsCol = header.indexOf('reviews');
 
   const products: CatalogProduct[] = [];
   const skipped: CatalogRowIssue[] = [];
@@ -147,6 +180,8 @@ export function parseCatalogCsv(text: string, source: string): CatalogCsvResult 
     const cells = rows[r]!;
     const line = r + 1;
     const get = (c: CatalogCsvColumn): string => (cells[col[c]] ?? '').trim();
+    // optional extra: an unreadable review is left out, the coffee stays
+    const reviews = (reviewsCol < 0 ? [] : list(cells[reviewsCol] ?? '')).map(parseReviewCell).filter((r) => r !== null);
     const available = get('available').toLowerCase();
     const candidate = {
       id: get('id'),
@@ -165,6 +200,7 @@ export function parseCatalogCsv(text: string, source: string): CatalogCsvResult 
       url: orNull(get('url')),
       available: available === '' ? true : available === 'true' ? true : available === 'false' ? false : available,
       updatedAt: get('updated_at'),
+      reviews: reviews.slice(0, 10),
       source,
     };
     const res = CatalogProduct.safeParse(candidate);

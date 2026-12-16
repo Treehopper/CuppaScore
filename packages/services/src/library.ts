@@ -48,6 +48,7 @@ function ownRow(p: Product): CatalogProduct {
     url: null,
     available: true,
     updatedAt: p.updatedAt.slice(0, 10),
+    reviews: [],
     source: 'own',
   };
 }

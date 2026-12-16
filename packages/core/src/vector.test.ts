@@ -15,7 +15,7 @@ import {
 
 const cat = (o: Partial<CatalogProduct>): CatalogProduct => ({
   id: 'x', roaster: 'R', roasterCity: null, name: 'C', originCountries: [], region: null, process: null, varietals: [], roastLevel: null,
-  roastFor: [], tastingNotes: [], weightG: null, priceEur: null, url: null, available: true, updatedAt: '2026-10-17', source: 'munich', ...o,
+  roastFor: [], tastingNotes: [], weightG: null, priceEur: null, url: null, available: true, updatedAt: '2026-10-17', reviews: [], source: 'munich', ...o,
 });
 
 const fruityEthiopia = cat({ id: 'eth', originCountries: ['ET'], process: 'natural', roastLevel: 1, roastFor: ['filter'], tastingNotes: ['Blaubeere', 'Jasmin', 'Zitrone'] });

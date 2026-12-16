@@ -339,7 +339,11 @@
     "showMore": "Show more ({shown} of {total})",
     "addMissing": "Coffee not in the library?",
     "addNamed": "Add “{name}”",
-    "addMissingHint": "Add it yourself and rate it."
+    "addMissingHint": "Add it yourself and rate it.",
+    "reviewValue": "{rating} of {best} from {count, plural, one {# review} other {# reviews}} at {source}",
+    "reviewCount": "{count, plural, one {# review} other {# reviews}}",
+    "reviewsTitle": "Online reviews",
+    "reviewsNote": "Average ratings the shop publishes, as of the last catalog update."
   },
   "rate": {
     "yourRating": "Your rating",

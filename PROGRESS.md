@@ -33,8 +33,12 @@ Owner tested the live M1 build on a phone. These take priority over the mileston
   - note: Home `#/` = `HomePage` on `listMyCoffees` (services `buildMyCoffees`/`verdictOf`, thresholds `BUY_MIN` 3.5 / `AVOID_MAX` 2.5 — decision: 3★ is "okay", folded; unrated favourites count as "buy"; brands A–Z, grouped case-insensitively across catalog + own coffees). Barcode scan moved to Home (known code → coffee page, unknown → `#/products/new?barcode=`). Add-coffee form: brand/name/barcode/stars first, origin/roast in "More details". Coffee page `?from=library|discover` controls Back (default Home). Removed UI: Bags pages/components, Stats + charts, flavour-tag input, "Bought it" (now "Rate it"); backend bag/insights APIs and data stay for backups (can be pruned later). Label "Roaster" → "Brand". Nav: My coffees · Library · Discover · Settings. Brewing gear starts unticked (default `ownedMethods: []`, which recommendations treat as "no preference", same as all); stored choices of existing installs are kept. e2e: `playwright.config.ts` honours `E2E_PORT` (another project's preview on 4173 was being reused); the text-fit overlap check treats `sticky` like `fixed`.
   - env (host, not container): no global pnpm → `npx pnpm@12.14.0`; browsers via `PLAYWRIGHT_BROWSERS_PATH=~/Library/Caches/ms-playwright`.
 
+- [x] F8. **Online reviews on catalog coffees** (owner, 2026-12-16): for every coffee in the catalog, fetch online reviews and keep only rating, source and number of reviewers, to check in the supermarket.
+  - note: optional catalog CSV column `reviews` (`rating/best (count) source [url]`, `;`-separated; core `CatalogReview`, `parseReviewCell`; an unreadable review is dropped, the row stays). `tools/catalog-csv/reviews.py` (host, after `extract.py`) reads schema.org `aggregateRating`, Judge.me/Loox/WooCommerce widgets or the WooCommerce Store API from each product page and bumps `updated_at` of changed rows so installed apps re-import them. Dexie rows from before default to `reviews: []`. UI: outlined-star badge in the Library list (review with most reviewers), "Online reviews" card on the coffee page linking to the source.
+  - result 2026-12-16: 51 of 354 coffees have reviews (Wildkaffee 15, Vits 13, Nine Fine 9, ALRIGHTY 8, DINZLER 6). None found for the others: Murnauer (Judge.me) and Martermühle (Trusted Shops) load reviews by script only, the rest publish none. 16 product URLs return 404 (all 14 Man versus Machine pages, plus 2 more) — the catalog needs a refetch.
+
 ## Next up
-- F7 done. Next: M5 task 38 (final polish). Tasks 35–37 were about cup logging/reminders/quiz and need re-scoping for the library flow.
+- F8 done. Next: M5 task 38 (final polish). Tasks 35–37 were about cup logging/reminders/quiz and need re-scoping for the library flow.
 
 ## M1 — MVP
 - [x] 1. Monorepo scaffold: pnpm workspace, TS strict base config, empty packages (core, services, api, storage-dexie, catalog-static, contract-tests), Vite + Svelte 5 PWA shell with hash routing, root scripts (`check`, `test`, `build`, `test:e2e`, `catalog:build`), ESLint, dependency-cruiser layer rules, i18n key check stub, Playwright smoke test, `BASE_PATH` support
@@ -134,6 +138,8 @@ _**M3 complete.**_
 - i18n library: README §11 suggests svelte-i18n; CLAUDE.md forbids Svelte 4 stores → small own runes wrapper over `intl-messageformat` (same ICU format, swappable).
 
 - Favourites (F5): your cups win over the favourite flag once a favourite has ratings (it stays marked ♥, but a bad run of cups lowers its pull). Alternative kept possible: blend `FAVOURITE_P` in as a prior pseudo-cup.
+
+- Online reviews (F8): only what a product page itself publishes (or the shop's own public Store API); no review-widget JavaScript APIs and no marketplaces (Amazon & co. forbid scraping), so supermarket brands like Dallmayr have none. Many counts are 1–3 reviews, shown as such rather than hidden.
 
 ## Blocked / needs owner
 _(none yet)_

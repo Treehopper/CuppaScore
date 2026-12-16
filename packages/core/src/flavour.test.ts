@@ -5,7 +5,7 @@ import { FLAVOUR_TAGS } from './vocab';
 
 const product = (o: Partial<CatalogProduct> = {}): CatalogProduct => ({
   id: 'x', roaster: 'R', roasterCity: null, name: 'Coffee', originCountries: [], region: null, process: null, varietals: [],
-  roastLevel: null, roastFor: [], tastingNotes: [], weightG: null, priceEur: null, url: null, available: true, updatedAt: '2026-10-17', source: 'munich',
+  roastLevel: null, roastFor: [], tastingNotes: [], weightG: null, priceEur: null, url: null, available: true, updatedAt: '2026-10-17', reviews: [], source: 'munich',
   ...o,
 });
 

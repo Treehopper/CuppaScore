@@ -3,11 +3,12 @@
   import type { LibraryFilter, LibraryItem } from '@cuplog/api';
   import Icon from '../components/Icon.svelte';
   import PageHeader from '../components/PageHeader.svelte';
+  import ReviewsBadge from '../components/ReviewsBadge.svelte';
   import StarsBadge from '../components/StarsBadge.svelte';
   import { fmtNumber } from '../i18n/format';
   import { t } from '../i18n/i18n.svelte';
   import { api } from '../lib/api';
-  import { originNames, originText } from '../lib/catalog';
+  import { originNames, originText, topReview } from '../lib/catalog';
   import { library, PAGE } from '../lib/library.svelte';
   import { query } from '../lib/query.svelte';
 
@@ -140,6 +141,7 @@
     <ul class="list" aria-label={t('nav.library')}>
       {#each r.items as i (i.catalog?.id ?? i.product!.id)}
         {@const name = i.catalog?.name ?? i.product!.name}
+        {@const review = topReview(i.catalog)}
         <li>
           <a class="card item" href={href(i)} data-testid="library-item">
             <span class="main">
@@ -148,6 +150,7 @@
                 {name}
               </strong>
               <span class="small muted">{sub(i)}</span>
+              {#if review}<ReviewsBadge {review} />{/if}
               {#if i.catalog && !i.catalog.available}<span class="badge">{t('catalog.soldOut')}</span>{/if}
               {#if !i.catalog}<span class="badge">{t('library.own')}</span>{/if}
             </span>

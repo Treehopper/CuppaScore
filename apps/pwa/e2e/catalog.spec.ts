@@ -41,6 +41,33 @@ test('Settings → Catalog: load Munich, import a custom CSV with bad rows, own 
   await expect(page.getByTestId('my-coffee')).toContainText('My own Guji');
 });
 
+test('online reviews from the catalog show in the library and on the coffee', async ({ page }) => {
+  await page.goto('./#/settings');
+  const csv = [
+    `${HEADER},reviews`,
+    'e2e-reviewed,E2E Roaster,München,Reviewed Lot,KE,,washed,,1,filter,,250,15.00,https://example.org/p/reviewed,true,2026-12-16,"4.67/5 (3) example.org;8.5/10 (120) reviews.example https://reviews.example/lot"',
+    'e2e-unreviewed,E2E Roaster,München,Quiet Lot,KE,,washed,,1,filter,,250,15.00,,true,2026-12-16,',
+  ].join('\n');
+  await page.getByTestId('catalog-file').setInputFiles({ name: 'reviews.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+  await expect(page.getByTestId('catalog-report')).toContainText('2 rows: 2 new');
+
+  await page.goto('./#/library');
+  await page.getByTestId('library-search').fill('e2e roaster');
+  const items = page.getByTestId('library-item');
+  await expect(items).toHaveCount(2);
+  // the list shows the review with the most reviewers
+  await expect(items.filter({ hasText: 'Reviewed Lot' }).getByTestId('reviews-badge')).toHaveAccessibleName('8.5 of 10 from 120 reviews at reviews.example');
+  await expect(items.filter({ hasText: 'Quiet Lot' }).getByTestId('reviews-badge')).toHaveCount(0);
+
+  await items.filter({ hasText: 'Reviewed Lot' }).click();
+  const reviews = page.getByTestId('coffee-reviews');
+  await expect(reviews.getByRole('heading', { name: 'Online reviews' })).toBeVisible();
+  await expect(reviews.getByRole('link')).toHaveCount(2);
+  await expect(reviews.getByRole('link').first()).toHaveAttribute('href', 'https://reviews.example/lot');
+  await expect(reviews.getByRole('link').nth(1)).toHaveAttribute('href', 'https://example.org/p/reviewed');
+  await expect(reviews).toContainText('4.7 · 3 reviews · example.org');
+});
+
 test('the Munich catalog loads offline once the service worker has precached it', async ({ page, context }) => {
   await page.goto('./#/settings');
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -123,7 +150,8 @@ test.describe('catalog update on start (E3)', () => {
     const [header, first, ...rest] = original.trimEnd().split('\n');
     const newer = [
       header,
-      first!.replace(/,\d{4}-\d{2}-\d{2}\s*$/, ',2027-01-15'),
+      // updated_at, followed by the optional reviews cell
+      first!.replace(/,\d{4}-\d{2}-\d{2}(,[^,]*)?\s*$/, ',2027-01-15$1'),
       ...rest,
       'e2e-roaster-new-lot,E2E Roaster,München,New Lot,KE,,washed,,1,filter,,250,15.00,,true,2027-01-15',
     ].join('\n');

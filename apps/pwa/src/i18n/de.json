@@ -339,7 +339,11 @@
     "showMore": "Mehr anzeigen ({shown} von {total})",
     "addMissing": "Kaffee nicht in der Bibliothek?",
     "addNamed": "„{name}“ hinzufügen",
-    "addMissingHint": "Füge ihn selbst hinzu und bewerte ihn."
+    "addMissingHint": "Füge ihn selbst hinzu und bewerte ihn.",
+    "reviewValue": "{rating} von {best} aus {count, plural, one {# Bewertung} other {# Bewertungen}} bei {source}",
+    "reviewCount": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
+    "reviewsTitle": "Bewertungen online",
+    "reviewsNote": "Durchschnittsbewertungen, die der Shop veröffentlicht, Stand der letzten Katalog-Aktualisierung."
   },
   "rate": {
     "yourRating": "Deine Bewertung",

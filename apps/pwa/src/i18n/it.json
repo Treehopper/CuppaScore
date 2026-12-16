@@ -339,7 +339,11 @@
     "showMore": "Mostra altri ({shown} di {total})",
     "addMissing": "Caffè non in libreria?",
     "addNamed": "Aggiungi “{name}”",
-    "addMissingHint": "Aggiungilo tu e valutalo."
+    "addMissingHint": "Aggiungilo tu e valutalo.",
+    "reviewValue": "{rating} su {best} da {count, plural, one {# recensione} other {# recensioni}} su {source}",
+    "reviewCount": "{count, plural, one {# recensione} other {# recensioni}}",
+    "reviewsTitle": "Recensioni online",
+    "reviewsNote": "Valutazioni medie pubblicate dal negozio, aggiornate all’ultimo aggiornamento del catalogo."
   },
   "rate": {
     "yourRating": "La tua valutazione",

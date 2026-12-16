@@ -339,7 +339,11 @@
     "showMore": "Mostrar más ({shown} de {total})",
     "addMissing": "¿El café no está en la biblioteca?",
     "addNamed": "Añadir «{name}»",
-    "addMissingHint": "Añádelo tú y valóralo."
+    "addMissingHint": "Añádelo tú y valóralo.",
+    "reviewValue": "{rating} de {best} con {count, plural, one {# reseña} other {# reseñas}} en {source}",
+    "reviewCount": "{count, plural, one {# reseña} other {# reseñas}}",
+    "reviewsTitle": "Reseñas en línea",
+    "reviewsNote": "Valoraciones medias que publica la tienda, según la última actualización del catálogo."
   },
   "rate": {
     "yourRating": "Tu valoración",

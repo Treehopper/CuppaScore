@@ -1,4 +1,4 @@
-import type { AddProductCmd, CatalogProductDto, CatalogRowIssue } from '@cuplog/api';
+import type { AddProductCmd, CatalogProductDto, CatalogReviewDto, CatalogRowIssue } from '@cuplog/api';
 import { i18n, t } from '../i18n/i18n.svelte';
 import { api } from './api';
 import { toasts } from './toast.svelte';
@@ -61,6 +61,13 @@ export async function syncRegionCatalog(): Promise<void> {
     // offline before the first load: try again next start
     console.warn('catalog sync failed', e);
   }
+}
+
+/** The online review with the most reviewers, or null. */
+export function topReview(c: CatalogProductDto | null | undefined): CatalogReviewDto | null {
+  let best: CatalogReviewDto | null = null;
+  for (const r of c?.reviews ?? []) if (!best || r.count > best.count) best = r;
+  return best;
 }
 
 /** A user product (with `catalogId`) prefilled from a catalog entry. */

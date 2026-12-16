@@ -9,7 +9,10 @@ domains. Requires Python 3.9+, no dependencies.
 ```sh
 python3 -I tools/catalog-csv/fetch.py ~/tmp/cuplog-raw          # ~5 min, throttled, cached per page
 python3 -I tools/catalog-csv/extract.py ~/tmp/cuplog-raw apps/pwa/public/catalog/munich.csv ~/tmp/cuplog-skipped.txt
+python3 -I tools/catalog-csv/reviews.py apps/pwa/public/catalog/munich.csv ~/tmp/cuplog-raw   # ~10 min, adds the reviews column
 ```
+
+`extract.py` writes the CSV without reviews, so run `reviews.py` after it.
 
 Use a fresh raw directory for an updated catalog (product pages are cached by URL). The
 skipped list shows everything filtered out (sets, vouchers, equipment, capsules, wholesale
@@ -45,6 +48,11 @@ flavoured coffees). Add them by hand as CSV rows or with a new adapter in
 - `roast_for` espresso | filter | omni
 - `origin_countries`, `varieties`, `tasting_notes`: `;`-separated lists; notes keep the roaster's wording
 - `weight_g` / `price_eur`: smallest whole-bean bag; `available`: in stock when fetched
+- `reviews` (optional): online review summaries, `;`-separated, each `rating/best (count) source`
+  plus an optional URL when the reviews aren't on the product page, e.g. `4.67/5 (3) ninefine.de`.
+  Only the aggregate is kept (average, scale, number of reviews, where from), never review texts
+  or names. `reviews.py` reads it from the product page: schema.org `aggregateRating`, the
+  Judge.me / Loox / WooCommerce rating widgets, or the WooCommerce Store API.
 
 Fields are extracted heuristically (labels, a de/en flavour lexicon, and keywords), so empty
 cells are common and a few values will be wrong. Fix individual rows in the CSV directly if needed.

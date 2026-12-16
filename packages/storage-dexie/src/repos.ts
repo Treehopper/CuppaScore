@@ -99,16 +99,20 @@ class DexieDeviceRepo implements DeviceStateRepo {
   }
 }
 
+/** rows imported before catalogs carried reviews have none */
+const withReviews = (p: CatalogProduct): CatalogProduct => (p.reviews ? p : { ...p, reviews: [] });
+
 class DexieCatalogRepo implements CatalogRepo {
   readonly #db: CupLogDb;
   constructor(db: CupLogDb) {
     this.#db = db;
   }
-  get(id: string): Promise<CatalogProduct | undefined> {
-    return this.#db.catalog.get(id);
+  async get(id: string): Promise<CatalogProduct | undefined> {
+    const p = await this.#db.catalog.get(id);
+    return p && withReviews(p);
   }
-  list(): Promise<CatalogProduct[]> {
-    return this.#db.catalog.toArray();
+  async list(): Promise<CatalogProduct[]> {
+    return (await this.#db.catalog.toArray()).map(withReviews);
   }
   async putMany(rows: CatalogProduct[]): Promise<void> {
     await this.#db.catalog.bulkPut(rows);

@@ -1,6 +1,7 @@
 import type {
   Bag,
   CatalogProduct,
+  CatalogReview,
   CatalogRegion,
   CatalogRowIssue,
   CatalogSearch,
@@ -45,6 +46,7 @@ export type BagDto = Bag;
 export type CoffeeRatingDto = CoffeeRating;
 export type DomainSettingsDto = DomainSettings;
 export type CatalogProductDto = CatalogProduct;
+export type CatalogReviewDto = CatalogReview;
 export type { CatalogImportReport, CatalogInfo, CatalogRegion, CatalogRowIssue, CatalogSearch };
 export type { RecommendationsView, RecommendationView, RecoQuery };
 export type { Explanation } from '@cuplog/core';

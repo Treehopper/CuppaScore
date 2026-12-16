@@ -6,7 +6,7 @@ import { catalogProductFeatures, featureVector, tasteProfile } from './vector';
 
 const cat = (id: string, o: Partial<CatalogProduct>): CatalogProduct => ({
   id, roaster: 'R', roasterCity: null, name: id, originCountries: [], region: null, process: null, varietals: [], roastLevel: null,
-  roastFor: [], tastingNotes: [], weightG: 250, priceEur: 15, url: null, available: true, updatedAt: '2026-10-17', source: 'munich', ...o,
+  roastFor: [], tastingNotes: [], weightG: 250, priceEur: 15, url: null, available: true, updatedAt: '2026-10-17', reviews: [], source: 'munich', ...o,
 });
 const cand = (c: CatalogProduct): RecoCandidate => ({ product: c, vector: featureVector(catalogProductFeatures(c)) });
 const mineOf = (c: CatalogProduct, p: number | null, productId = `mine-${c.id}`): RatedProduct => {
